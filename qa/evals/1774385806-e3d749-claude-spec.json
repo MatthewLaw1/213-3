@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "claude",
+  "status": "completed",
+  "passed": true,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": true,
+      "detail": "Tests are behavioral-only"
+    },
+    {
+      "check": "single_solution",
+      "passed": true,
+      "detail": "Single clear solution exists"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": true,
+      "detail": "Tests are assertion-harness only (no hidden implementation layer)"
+    }
+  ],
+  "raw_output": "{\"passed\":true,\"component\":\"none\",\"severity\":\"low\",\"reason\":\"Tests are behavioral: they drive HTTP endpoints and existing worker/projection processing without asserting internal names or paths. Worker discovery is generic and avoids class-name coupling. The suite allows multiple valid implementations (either enriched WagerSettled payload usage or stored slip cross-reference) and focuses on observable outcomes (breach flags, allowed boolean, analytics rollups). Instructions and codebase provide enough guidance on daily loss formula, UTC reset, per-bettor scope, settlement handling, and analytics cleanup, plus the localhost URL caveat. Harness is a thin assertion runner, not a hidden implementation.\",\"overspecification\":false,\"single_solution\":true,\"instruction_sufficiency\":true,\"test_harness_purity\":true}",
+  "elapsed_sec": 174.3,
+  "eval_id": "1774385806-e3d749-claude-spec",
+  "created_at": "2026-03-24T20:56:46"
+}

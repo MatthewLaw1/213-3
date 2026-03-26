@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "claude",
+  "status": "completed",
+  "passed": true,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": true,
+      "detail": "Tests are behavioral-only"
+    },
+    {
+      "check": "single_solution",
+      "passed": true,
+      "detail": "Single clear solution exists"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": true,
+      "detail": "Tests are assertion-harness only (no hidden implementation layer)"
+    }
+  ],
+  "raw_output": "{\"passed\":true,\"component\":\"none\",\"reason\":\"Tests are primarily behavioral: they drive services via HTTP and worker event processing and assert on observable outcomes (breached/allowed, analytics rollup, slip removal). They don\u2019t assert variable names or specific schema details. The instruction plus codebase exposes the missing WagerSettled handling and the BetSlipSubmitted payload fields needed to compute net loss, so a skilled agent can derive the required behavior without the cheat sheet. The harness uses real service workers and minimal helpers without re\u2011implementing business logic.\",\"overspecification\":false,\"single_solution\":true,\"instruction_sufficiency\":true,\"test_harness_purity\":true}",
+  "elapsed_sec": 349.5,
+  "eval_id": "1774381284-cf7b07-claude-spec",
+  "created_at": "2026-03-24T19:41:24"
+}

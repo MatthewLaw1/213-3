@@ -1,0 +1,15 @@
+services:
+  main:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    pull_policy: never
+    command: /bin/bash /workspace/entrypoint.sh
+    environment:
+      - TEST_DIR=${TEST_DIR:-/tests}
+      - REDIS_URL=redis://localhost:6379/0
+    volumes:
+      - ${HOST_VERIFIER_LOGS_PATH:-/tmp/verifier-logs}:${ENV_VERIFIER_LOGS_PATH:-/verifier-logs}
+      - ${HOST_AGENT_LOGS_PATH:-/tmp/agent-logs}:${ENV_AGENT_LOGS_PATH:-/agent-logs}
+      - ./entrypoint.sh:/workspace/entrypoint.sh:ro
+      - ./mcp-data:/workspace/mcp-data:ro

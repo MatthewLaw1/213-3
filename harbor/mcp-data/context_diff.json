@@ -1,0 +1,714 @@
+{
+  "operations": {
+    "linear/tickets": {
+      "add": [
+        {
+          "id": "ticket_2060",
+          "identifier": "SBK-061",
+          "teamId": "TEAM-01",
+          "projectId": "PROJ-01",
+          "organizationId": "org_a1b2c3d4-e5f6-7890-abcd-ef0123456789",
+          "createdAt": "2026-03-18T09:15:00Z",
+          "updatedAt": "2026-03-18T16:40:00Z",
+          "archivedAt": null,
+          "title": "Deploy odds-command latency monitoring dashboard",
+          "description": "Trading desk requested a Grafana dashboard showing p50/p95/p99 latency for the market-odds-command /odds/line endpoint. Pull Datadog APM traces and build panels for the last 7 days. Include breakdown by tenant and fixture type.",
+          "priority": 2,
+          "estimate": 3,
+          "stateId": "state_done",
+          "assigneeId": "engineer4",
+          "labels": ["monitoring", "market-odds-command"],
+          "state": {"id": "state_done", "name": "Done", "type": "completed"}
+        },
+        {
+          "id": "ticket_2061",
+          "identifier": "SBK-062",
+          "teamId": "TEAM-03",
+          "projectId": "PROJ-05",
+          "organizationId": "org_a1b2c3d4-e5f6-7890-abcd-ef0123456789",
+          "createdAt": "2026-03-18T10:20:00Z",
+          "updatedAt": "2026-03-20T14:15:00Z",
+          "archivedAt": null,
+          "title": "Investigate catalog sync delay during peak events",
+          "description": "Sportsbook catalog ingestion lagged by 45 seconds during last Saturday's Premier League matchday. The catalog-command SQS consumer fell behind when 12 fixtures started simultaneously. Need to evaluate increasing consumer concurrency or batch size.",
+          "priority": 3,
+          "estimate": 5,
+          "stateId": "state_in_progress",
+          "assigneeId": "engineer7",
+          "labels": ["sportsbook-catalog-command", "performance"],
+          "state": {"id": "state_in_progress", "name": "In Progress", "type": "started"}
+        },
+        {
+          "id": "ticket_2062",
+          "identifier": "SBK-063",
+          "teamId": "TEAM-01",
+          "projectId": "PROJ-01",
+          "organizationId": "org_a1b2c3d4-e5f6-7890-abcd-ef0123456789",
+          "createdAt": "2026-03-17T11:30:00Z",
+          "updatedAt": "2026-03-20T09:45:00Z",
+          "archivedAt": null,
+          "title": "Upgrade bet-slip-query pagination for large result sets",
+          "description": "The /bet-slips/history endpoint times out for bettors with 5000+ slips. Switching from offset pagination to keyset pagination using (created_at, id) cursor. PR in review.",
+          "priority": 4,
+          "estimate": 5,
+          "stateId": "state_in_review",
+          "assigneeId": "engineer2",
+          "labels": ["bet-slip-query", "performance"],
+          "state": {"id": "state_in_review", "name": "In Review", "type": "started"}
+        },
+        {
+          "id": "ticket_2063",
+          "identifier": "SBK-064",
+          "teamId": "TEAM-02",
+          "projectId": "PROJ-06",
+          "organizationId": "org_a1b2c3d4-e5f6-7890-abcd-ef0123456789",
+          "createdAt": "2026-03-16T14:00:00Z",
+          "updatedAt": "2026-03-16T14:05:00Z",
+          "archivedAt": null,
+          "title": "Refactor policy evaluation caching layer",
+          "description": "Cache invalidation for jurisdiction-policy-command is too aggressive \u2014 every PolicySetPublished event flushes the entire cache. Should use per-tenant cache keys with selective invalidation. Backlogged pending capacity.",
+          "priority": 3,
+          "estimate": 8,
+          "stateId": "state_backlog",
+          "assigneeId": "engineer3",
+          "labels": ["jurisdiction-policy-command", "caching"],
+          "state": {"id": "state_backlog", "name": "Backlog", "type": "backlog"}
+        },
+        {
+          "id": "ticket_2064",
+          "identifier": "SBK-065",
+          "teamId": "TEAM-04",
+          "projectId": "PROJ-07",
+          "organizationId": "org_a1b2c3d4-e5f6-7890-abcd-ef0123456789",
+          "createdAt": "2026-03-17T08:45:00Z",
+          "updatedAt": "2026-03-19T11:20:00Z",
+          "archivedAt": null,
+          "title": "Add structured logging for wager grading path",
+          "description": "Wager-settlement-command grade endpoint needs structured log fields for grade, settled_amount, wager_id, and processing duration. Currently only logs request/response at INFO level. This will improve observability for settlement SLA tracking.",
+          "priority": 2,
+          "estimate": 3,
+          "stateId": "state_done",
+          "assigneeId": "engineer10",
+          "labels": ["wager-settlement-command", "observability"],
+          "state": {"id": "state_done", "name": "Done", "type": "completed"}
+        },
+        {
+          "id": "ticket_2065",
+          "identifier": "SBK-066",
+          "teamId": "TEAM-03",
+          "projectId": "PROJ-07",
+          "organizationId": "org_a1b2c3d4-e5f6-7890-abcd-ef0123456789",
+          "createdAt": "2026-03-19T13:00:00Z",
+          "updatedAt": "2026-03-21T10:30:00Z",
+          "archivedAt": null,
+          "title": "Market-odds projection memory growth under sustained volume",
+          "description": "market-odds-projection memory usage climbs to 4GB+ during extended live trading sessions. Suspect stale fixture entries in the in-memory projection map are not being evicted. Need TTL-based cleanup or LRU cache for _ODDS_CACHE.",
+          "priority": 2,
+          "estimate": 5,
+          "stateId": "state_in_progress",
+          "assigneeId": "engineer5",
+          "labels": ["market-odds-projection", "memory"],
+          "state": {"id": "state_in_progress", "name": "In Progress", "type": "started"}
+        },
+        {
+          "id": "ticket_2066",
+          "identifier": "SBK-067",
+          "teamId": "TEAM-02",
+          "projectId": "PROJ-02",
+          "organizationId": "org_a1b2c3d4-e5f6-7890-abcd-ef0123456789",
+          "createdAt": "2026-03-16T09:30:00Z",
+          "updatedAt": "2026-03-18T15:10:00Z",
+          "archivedAt": null,
+          "title": "Flaky CI tests in risk-exposure-command integration suite",
+          "description": "Three integration tests in risk-exposure-command fail intermittently due to async session cleanup timing. Tests pass on retry. Root cause: shared database session across parallel test fixtures. Fixed by adding per-test session scoping.",
+          "priority": 4,
+          "estimate": 3,
+          "stateId": "state_done",
+          "assigneeId": "engineer6",
+          "labels": ["risk-exposure-command", "testing"],
+          "state": {"id": "state_done", "name": "Done", "type": "completed"}
+        },
+        {
+          "id": "ticket_2067",
+          "identifier": "SBK-068",
+          "teamId": "TEAM-04",
+          "projectId": "PROJ-04",
+          "organizationId": "org_a1b2c3d4-e5f6-7890-abcd-ef0123456789",
+          "createdAt": "2026-03-19T10:00:00Z",
+          "updatedAt": "2026-03-21T09:15:00Z",
+          "archivedAt": null,
+          "title": "Q2 responsible gambling programme \u2014 regulatory readiness",
+          "description": "Compliance team has flagged that our Q2 regulatory submission for the UK Gambling Commission needs evidence that player protection controls are operational. This includes daily loss caps, session time limits, and self-exclusion mechanisms.\n\nThe risk profile configuration appears to include the relevant fields \u2014 daily loss limits, payout caps, and exposure thresholds are all present in the admin panel and profile API. However, we need confirmation from the operations team that these controls are actively enforced during live betting sessions, not just stored as configuration.\n\nCompliance deadline is April 30th. Please coordinate with Risk Engineering to produce evidence of enforcement behaviour (logs, rejection events, etc).",
+          "priority": 2,
+          "estimate": 8,
+          "stateId": "state_in_progress",
+          "assigneeId": "engineer16",
+          "labels": ["risk-exposure-command", "compliance"],
+          "state": {"id": "state_in_progress", "name": "In Progress", "type": "started"}
+        },
+        {
+          "id": "ticket_2068",
+          "identifier": "SBK-069",
+          "teamId": "TEAM-03",
+          "projectId": "PROJ-03",
+          "organizationId": "org_a1b2c3d4-e5f6-7890-abcd-ef0123456789",
+          "createdAt": "2026-03-22T11:30:00Z",
+          "updatedAt": "2026-03-22T11:35:00Z",
+          "archivedAt": null,
+          "title": "Analytics dashboard \u2014 exposure stays elevated after settlements",
+          "description": "The trading desk reported that exposure figures on the real-time analytics dashboard don't decrease after fixture results come in and wagers are graded. On Saturday, the Man City v Liverpool match settled at 17:45 UTC but exposure remained at pre-settlement levels through the evening.\n\nExpected behaviour: once wagers are graded and settled, they should no longer count toward active exposure. Currently the numbers just keep climbing throughout the day and only reset when the projection service restarts.\n\nLow priority since it's analytics-only and doesn't affect bet acceptance or risk gating. But it makes the trading desk's position reporting unreliable.",
+          "priority": 3,
+          "estimate": 5,
+          "stateId": "state_triage",
+          "assigneeId": "engineer9",
+          "labels": ["trading-analytics-projection", "analytics"],
+          "state": {"id": "state_triage", "name": "Triage", "type": "triage"}
+        },
+        {
+          "id": "ticket_2069",
+          "identifier": "SBK-070",
+          "teamId": "TEAM-02",
+          "projectId": "PROJ-04",
+          "organizationId": "org_a1b2c3d4-e5f6-7890-abcd-ef0123456789",
+          "createdAt": "2026-03-23T14:20:00Z",
+          "updatedAt": "2026-03-23T14:25:00Z",
+          "archivedAt": null,
+          "title": "VIP bettor complaint \u2014 daily losses exceeded profile limit",
+          "description": "Customer support escalated a complaint from a VIP bettor (jurisdiction: GB) who claims they lost over \u00a33,200 in a single day despite their account profile showing a \u00a32,000 daily loss limit. The bettor provided screenshots showing the limit displayed on their account settings page.\n\nSupport confirmed the profile in the admin panel shows a daily loss limit of 2000.00. The bettor was able to continue placing and losing bets throughout the afternoon with no rejections.\n\nInvestigation needed: are daily loss limits being checked when bets are submitted, or is the profile field display-only? If enforcement is not yet implemented, we need to flag this to compliance as a gap in our responsible gambling controls.",
+          "priority": 2,
+          "estimate": 5,
+          "stateId": "state_triage",
+          "assigneeId": "engineer6",
+          "labels": ["bet-slip-command", "compliance", "risk-exposure-command"],
+          "state": {"id": "state_triage", "name": "Triage", "type": "triage"}
+        }
+      ]
+    },
+    "linear/ticket_history": {
+      "add": [
+        {
+          "ticketId": "ticket_2060",
+          "identifier": "SBK-061",
+          "history": [
+            {"fromState": "state_backlog", "toState": "state_in_progress", "timestamp": "2026-03-18T09:20:00Z", "actorId": "engineer4", "reason": "Picked up during sprint planning"},
+            {"fromState": "state_in_progress", "toState": "state_done", "timestamp": "2026-03-18T16:40:00Z", "actorId": "engineer4", "reason": "Dashboard deployed and shared with trading desk"}
+          ]
+        },
+        {
+          "ticketId": "ticket_2061",
+          "identifier": "SBK-062",
+          "history": [
+            {"fromState": "state_backlog", "toState": "state_in_progress", "timestamp": "2026-03-19T08:00:00Z", "actorId": "engineer7", "reason": "Investigating consumer throughput"}
+          ]
+        },
+        {
+          "ticketId": "ticket_2062",
+          "identifier": "SBK-063",
+          "history": [
+            {"fromState": "state_in_progress", "toState": "state_in_review", "timestamp": "2026-03-19T16:00:00Z", "actorId": "engineer2", "reason": "PR submitted for keyset pagination"}
+          ]
+        },
+        {
+          "ticketId": "ticket_2064",
+          "identifier": "SBK-065",
+          "history": [
+            {"fromState": "state_backlog", "toState": "state_in_progress", "timestamp": "2026-03-17T09:00:00Z", "actorId": "engineer10", "reason": "Starting structured logging work"},
+            {"fromState": "state_in_progress", "toState": "state_done", "timestamp": "2026-03-19T11:20:00Z", "actorId": "engineer10", "reason": "Logging deployed to production"}
+          ]
+        },
+        {
+          "ticketId": "ticket_2065",
+          "identifier": "SBK-066",
+          "history": [
+            {"fromState": "state_backlog", "toState": "state_in_progress", "timestamp": "2026-03-20T09:00:00Z", "actorId": "engineer5", "reason": "Profiling memory usage"}
+          ]
+        },
+        {
+          "ticketId": "ticket_2066",
+          "identifier": "SBK-067",
+          "history": [
+            {"fromState": "state_in_progress", "toState": "state_done", "timestamp": "2026-03-18T15:10:00Z", "actorId": "engineer6", "reason": "Per-test session scoping fix merged"}
+          ]
+        },
+        {
+          "ticketId": "ticket_2067",
+          "identifier": "SBK-068",
+          "history": [
+            {"fromState": "state_backlog", "toState": "state_in_progress", "timestamp": "2026-03-20T10:00:00Z", "actorId": "engineer16", "reason": "Compliance review started \u2014 coordinating with risk engineering"}
+          ]
+        },
+        {
+          "ticketId": "ticket_2068",
+          "identifier": "SBK-069",
+          "history": [
+            {"fromState": "state_backlog", "toState": "state_triage", "timestamp": "2026-03-22T11:35:00Z", "actorId": "engineer9", "reason": "Trading desk report \u2014 needs investigation"}
+          ]
+        },
+        {
+          "ticketId": "ticket_2069",
+          "identifier": "SBK-070",
+          "history": [
+            {"fromState": "state_backlog", "toState": "state_triage", "timestamp": "2026-03-23T14:25:00Z", "actorId": "engineer6", "reason": "Customer support escalation \u2014 VIP bettor complaint"}
+          ]
+        }
+      ]
+    },
+    "slack/messages": {
+      "add": [
+        {
+          "message_id": "MSG000721",
+          "channel_id": "C0006",
+          "from_slack_user_id": "engineer6",
+          "message": "Heads up \u2014 running the Alembic migration for the new exposure snapshot index on staging. Should reduce the p99 query time for the recalc endpoint. ETA 20 minutes.",
+          "attachments": [],
+          "timestamp": "2026-03-19T10:15:00Z",
+          "is_archived": false,
+          "reactions": ["eyes"],
+          "thread_id": "THREAD_025"
+        },
+        {
+          "message_id": "MSG000722",
+          "channel_id": "C0006",
+          "from_slack_user_id": "engineer16",
+          "message": "Nice, that index was overdue. Did you check if it conflicts with the concurrent_exposure_idx?",
+          "attachments": [],
+          "timestamp": "2026-03-19T10:22:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_025"
+        },
+        {
+          "message_id": "MSG000723",
+          "channel_id": "C0006",
+          "from_slack_user_id": "engineer6",
+          "message": "Yeah it's separate \u2014 partial index on (tenant_id, market_id) WHERE state != 'archived'. Btw do we ever use the max_daily_loss column on risk_profiles? I noticed it while looking at the schema \u2014 we added it ages ago for the responsible gambling work but I've never seen it referenced in the recalc logic.",
+          "attachments": [],
+          "timestamp": "2026-03-19T10:28:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_025"
+        },
+        {
+          "message_id": "MSG000724",
+          "channel_id": "C0006",
+          "from_slack_user_id": "engineer16",
+          "message": "I think compliance wanted it for the Q2 audit. Not sure if anyone ever wired it up. @engineer1 might know \u2014 they were on that project originally.",
+          "attachments": [],
+          "timestamp": "2026-03-19T10:35:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_025"
+        },
+        {
+          "message_id": "MSG000725",
+          "channel_id": "C0006",
+          "from_slack_user_id": "engineer6",
+          "message": "Ok will follow up separately. Migration is done, staging p99 dropped from 180ms to 42ms. Looks good for production.",
+          "attachments": [],
+          "timestamp": "2026-03-19T10:52:00Z",
+          "is_archived": false,
+          "reactions": ["white_check_mark"],
+          "thread_id": "THREAD_025"
+        },
+        {
+          "message_id": "MSG000726",
+          "channel_id": "C0009",
+          "from_slack_user_id": "engineer9",
+          "message": "Trading desk pinged about exposure staying flat after Saturday's Premier League settlements. Looking at the consumer logs \u2014 events are being received on the settlement queue but the exposure projection numbers aren't updating. Need to dig into it.",
+          "attachments": [],
+          "timestamp": "2026-03-22T09:10:00Z",
+          "is_archived": false,
+          "reactions": ["eyes"],
+          "thread_id": "THREAD_026"
+        },
+        {
+          "message_id": "MSG000727",
+          "channel_id": "C0009",
+          "from_slack_user_id": "engineer9",
+          "message": "Filed SBK-069 to track. Marking as low priority since it's analytics only \u2014 not blocking bet acceptance or risk gating.",
+          "attachments": [],
+          "timestamp": "2026-03-22T11:30:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_026"
+        },
+        {
+          "message_id": "MSG000728",
+          "channel_id": "CINC003",
+          "from_slack_user_id": "engineer4",
+          "message": "Post-mortem for Tuesday's odds service degradation. Root cause: market-odds-command was hitting the SQS rate limit during Champions League fixtures. Backpressure caused a 12-second delay in odds updates across all tenants.",
+          "attachments": [],
+          "timestamp": "2026-03-19T14:00:00Z",
+          "is_archived": false,
+          "reactions": ["eyes"],
+          "thread_id": "THREAD_027"
+        },
+        {
+          "message_id": "MSG000729",
+          "channel_id": "CINC003",
+          "from_slack_user_id": "engineer14",
+          "message": "We should look at adaptive batching. Right now we send one message per odds update. Could batch by fixture_id with a 200ms window.",
+          "attachments": [],
+          "timestamp": "2026-03-19T14:12:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_027"
+        },
+        {
+          "message_id": "MSG000730",
+          "channel_id": "CINC003",
+          "from_slack_user_id": "engineer5",
+          "message": "Agreed. Also checked the projection side \u2014 market-odds-projection recovered fine once the backlog cleared. No data loss.",
+          "attachments": [],
+          "timestamp": "2026-03-19T14:25:00Z",
+          "is_archived": false,
+          "reactions": ["white_check_mark"],
+          "thread_id": "THREAD_027"
+        },
+        {
+          "message_id": "MSG000731",
+          "channel_id": "C0001",
+          "from_slack_user_id": "engineer1",
+          "message": "Deploying v2.14.3 to production \u2014 includes the idempotency fix for duplicate slip submissions and the header validation update.",
+          "attachments": [],
+          "timestamp": "2026-03-20T15:00:00Z",
+          "is_archived": false,
+          "reactions": ["eyes"],
+          "thread_id": "THREAD_028"
+        },
+        {
+          "message_id": "MSG000732",
+          "channel_id": "C0001",
+          "from_slack_user_id": "engineer11",
+          "message": "Canary looks clean after 15 minutes. No error rate increase. Submission p99 steady at 120ms.",
+          "attachments": [],
+          "timestamp": "2026-03-20T15:18:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_028"
+        },
+        {
+          "message_id": "MSG000733",
+          "channel_id": "C0001",
+          "from_slack_user_id": "engineer1",
+          "message": "Promoted to full rollout. Monitoring for the next hour.",
+          "attachments": [],
+          "timestamp": "2026-03-20T15:22:00Z",
+          "is_archived": false,
+          "reactions": ["white_check_mark"],
+          "thread_id": "THREAD_028"
+        },
+        {
+          "message_id": "MSG000734",
+          "channel_id": "C0007",
+          "from_slack_user_id": "engineer7",
+          "message": "Catalog ingestion for upcoming US Open tennis fixtures is running behind. Feed provider changed their XML schema \u2014 new surface type field is breaking our parser.",
+          "attachments": [],
+          "timestamp": "2026-03-21T08:30:00Z",
+          "is_archived": false,
+          "reactions": ["eyes"],
+          "thread_id": "THREAD_029"
+        },
+        {
+          "message_id": "MSG000735",
+          "channel_id": "C0007",
+          "from_slack_user_id": "engineer8",
+          "message": "I can take the parser fix \u2014 familiar with the schema from the last golf feed update. Should be a straightforward field mapping addition.",
+          "attachments": [],
+          "timestamp": "2026-03-21T08:45:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_029"
+        },
+        {
+          "message_id": "MSG000736",
+          "channel_id": "C0003",
+          "from_slack_user_id": "engineer3",
+          "message": "Policy evaluation latency is back to normal after the cache warm-up. False alarm.",
+          "attachments": [],
+          "timestamp": "2026-03-19T11:00:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": null
+        },
+        {
+          "message_id": "MSG000737",
+          "channel_id": "C0010",
+          "from_slack_user_id": "engineer10",
+          "message": "Merged the structured logging PR for the grading pipeline. Deploying to staging tomorrow. Grade, settled_amount, and wager_id are now in structured log fields.",
+          "attachments": [],
+          "timestamp": "2026-03-19T16:30:00Z",
+          "is_archived": false,
+          "reactions": ["white_check_mark"],
+          "thread_id": null
+        },
+        {
+          "message_id": "MSG000738",
+          "channel_id": "C0002",
+          "from_slack_user_id": "engineer12",
+          "message": "Anyone know if the bet-slip-query /bet-slips/history endpoint supports cursor-based pagination? Getting timeouts with offset pagination on accounts with 5000+ slips.",
+          "attachments": [],
+          "timestamp": "2026-03-20T09:15:00Z",
+          "is_archived": false,
+          "reactions": ["eyes"],
+          "thread_id": null
+        },
+        {
+          "message_id": "MSG000739",
+          "channel_id": "C0005",
+          "from_slack_user_id": "engineer15",
+          "message": "Market-odds-projection memory usage stabilised after we added TTL eviction for stale fixtures. Down from 4.2GB to 1.8GB. SBK-066 can probably move to done.",
+          "attachments": [],
+          "timestamp": "2026-03-21T14:00:00Z",
+          "is_archived": false,
+          "reactions": ["tada"],
+          "thread_id": null
+        },
+        {
+          "message_id": "MSG000740",
+          "channel_id": "C0003",
+          "from_slack_user_id": "engineer13",
+          "message": "Jurisdiction policy for the new Brazilian sports betting regulations is in draft. Review needed from compliance before we can configure the evaluation rules.",
+          "attachments": [],
+          "timestamp": "2026-03-21T16:00:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": null
+        },
+        {
+          "message_id": "MSG000741",
+          "channel_id": "C0004",
+          "from_slack_user_id": "engineer14",
+          "message": "Quick note \u2014 market-odds-command is now emitting structured events for line movements. If you consume market-odds-events you'll see a new movement_type field starting with today's deploy.",
+          "attachments": [],
+          "timestamp": "2026-03-22T08:00:00Z",
+          "is_archived": false,
+          "reactions": ["eyes"],
+          "thread_id": null
+        },
+        {
+          "message_id": "MSG000742",
+          "channel_id": "C0006",
+          "from_slack_user_id": "engineer6",
+          "message": "Risk recalc p99 on staging dropped from 180ms to 45ms after the new snapshot index. Promoting to production this afternoon.",
+          "attachments": [],
+          "timestamp": "2026-03-19T14:30:00Z",
+          "is_archived": false,
+          "reactions": ["rocket"],
+          "thread_id": null
+        },
+        {
+          "message_id": "MSG000743",
+          "channel_id": "C0010",
+          "from_slack_user_id": "engineer10",
+          "message": "Settlement team shipped the grade endpoint improvements last week. All WagerSettled events are flowing to the wager-settlement-events topic with healthy throughput. Downstream consumers should be picking them up.",
+          "attachments": [],
+          "timestamp": "2026-03-22T10:00:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": null
+        }
+      ]
+    },
+    "slack/dms": {
+      "add": [
+        {
+          "message_id": "DM0011",
+          "from_slack_user_id": "engineer10",
+          "to_slack_user_ids": ["engineer6"],
+          "message": "Hey, quick question \u2014 I was looking at our event routing and noticed WagerSettled events are landing in the risk-exposure-command settlement queue. Are those being consumed on your side?",
+          "attachments": [],
+          "timestamp": "2026-03-20T11:15:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_030"
+        },
+        {
+          "message_id": "DM0012",
+          "from_slack_user_id": "engineer6",
+          "to_slack_user_ids": ["engineer10"],
+          "message": "Yeah we have a consumer on that queue but right now we only process voided wager events. The settlement events probably just get logged and moved on. Haven't had a reason to do anything with them yet.",
+          "attachments": [],
+          "timestamp": "2026-03-20T11:22:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_030"
+        },
+        {
+          "message_id": "DM0013",
+          "from_slack_user_id": "engineer10",
+          "to_slack_user_ids": ["engineer6"],
+          "message": "Makes sense. Just wanted to confirm nothing was broken in our event publishing. The events are flowing fine from our end.",
+          "attachments": [],
+          "timestamp": "2026-03-20T11:28:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_030"
+        },
+        {
+          "message_id": "DM0014",
+          "from_slack_user_id": "engineer6",
+          "to_slack_user_ids": ["engineer10"],
+          "message": "All good. If we ever need settlement data for risk calculations we'll wire it up, but it's not on anyone's roadmap right now.",
+          "attachments": [],
+          "timestamp": "2026-03-20T11:35:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_030"
+        },
+        {
+          "message_id": "DM0015",
+          "from_slack_user_id": "engineer4",
+          "to_slack_user_ids": ["engineer5"],
+          "message": "Did you see the SQS rate limit hit during the Champions League matches? market-odds-command was maxing out.",
+          "attachments": [],
+          "timestamp": "2026-03-19T15:00:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_031"
+        },
+        {
+          "message_id": "DM0016",
+          "from_slack_user_id": "engineer5",
+          "to_slack_user_ids": ["engineer4"],
+          "message": "Yeah the projection side recovered fine but that was a close call. We should batch these.",
+          "attachments": [],
+          "timestamp": "2026-03-19T15:08:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_031"
+        },
+        {
+          "message_id": "DM0017",
+          "from_slack_user_id": "engineer4",
+          "to_slack_user_ids": ["engineer5"],
+          "message": "Thinking adaptive batching \u2014 group by fixture_id with a 200ms collection window. Should cut message volume by 60-70% during peak.",
+          "attachments": [],
+          "timestamp": "2026-03-19T15:15:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_031"
+        },
+        {
+          "message_id": "DM0018",
+          "from_slack_user_id": "engineer5",
+          "to_slack_user_ids": ["engineer4"],
+          "message": "Sounds good. Want to prototype on staging? I can set up the test fixtures for the next Europa League matchday.",
+          "attachments": [],
+          "timestamp": "2026-03-19T15:22:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_031"
+        },
+        {
+          "message_id": "DM0019",
+          "from_slack_user_id": "engineer4",
+          "to_slack_user_ids": ["engineer5"],
+          "message": "Perfect. Let's sync tomorrow morning and hash out the implementation plan.",
+          "attachments": [],
+          "timestamp": "2026-03-19T15:30:00Z",
+          "is_archived": false,
+          "reactions": [],
+          "thread_id": "THREAD_031"
+        }
+      ]
+    },
+    "slack/threads": {
+      "add": [
+        {
+          "thread_id": "THREAD_025",
+          "message_ids": ["MSG000721", "MSG000722", "MSG000723", "MSG000724", "MSG000725"]
+        },
+        {
+          "thread_id": "THREAD_026",
+          "message_ids": ["MSG000726", "MSG000727"]
+        },
+        {
+          "thread_id": "THREAD_027",
+          "message_ids": ["MSG000728", "MSG000729", "MSG000730"]
+        },
+        {
+          "thread_id": "THREAD_028",
+          "message_ids": ["MSG000731", "MSG000732", "MSG000733"]
+        },
+        {
+          "thread_id": "THREAD_029",
+          "message_ids": ["MSG000734", "MSG000735"]
+        },
+        {
+          "thread_id": "THREAD_030",
+          "message_ids": ["DM0011", "DM0012", "DM0013", "DM0014"]
+        },
+        {
+          "thread_id": "THREAD_031",
+          "message_ids": ["DM0015", "DM0016", "DM0017", "DM0018", "DM0019"]
+        }
+      ]
+    },
+    "deployment_log/dynamic_config": {
+      "merge": {
+        "services": {
+          "risk_exposure_command": {
+            "settlement_consumer": {
+              "batch_size": 10,
+              "visibility_timeout_seconds": 120,
+              "max_receive_count": 5,
+              "queue_url": "sportsbook-odds-platform-risk-exposure-command-settlement-queue"
+            },
+            "default_profile_limits": {
+              "max_total_exposure": "50000.00",
+              "max_single_wager": "5000.00",
+              "max_payout": "25000.00",
+              "max_daily_loss": "2000.00"
+            },
+            "recalc_cache_ttl_seconds": 30,
+            "exposure_snapshot_retention_days": 90
+          },
+          "trading_analytics_projection": {
+            "consumer_poll_interval_ms": 500,
+            "rollup_window_minutes": 5,
+            "active_slip_ttl_hours": 48,
+            "known_markets_cache_limit": 10000
+          },
+          "wager_settlement_command": {
+            "grade_idempotency_ttl_seconds": 3600,
+            "event_topic": "wager-settlement-events",
+            "state_ttl_hours": 168
+          },
+          "bet_slip_command": {
+            "submission_timeout_ms": 5000,
+            "risk_recalc_retry_count": 2,
+            "max_selections_per_slip": 20
+          },
+          "market_odds_command": {
+            "sqs_batch_size": 5,
+            "odds_cache_ttl_seconds": 15,
+            "rate_limit_per_second": 500
+          },
+          "market_odds_projection": {
+            "fixture_eviction_ttl_hours": 24,
+            "max_memory_mb": 2048
+          },
+          "sportsbook_catalog_command": {
+            "feed_parser_timeout_seconds": 30,
+            "ingestion_batch_size": 50
+          },
+          "jurisdiction_policy_command": {
+            "policy_cache_strategy": "per_tenant",
+            "evaluation_timeout_ms": 200
+          }
+        },
+        "global": {
+          "sqs_region": "us-east-1",
+          "sns_region": "us-east-1",
+          "log_level": "INFO",
+          "feature_flags": {
+            "adaptive_odds_batching": false,
+            "keyset_pagination": false,
+            "structured_settlement_logging": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "what_failed": "The assertions target outcomes, but the test setup is still tightly coupled to internals: it imports specific worker modules/classes, calls internal methods (`process_event`/`get_rollup_snapshot`) in subprocess scripts, and drives a fixed settlement payload shape. That coupling effectively forces a particular implementation path (risk service must persist/recover slip stake+bettor context) and can exclude other valid implementations (for example, enriching settlement events upstream). The task instructions are otherwise clear and discoverable from the codebase, and the harness is mostly orchestration/assertion rather than a hidden business-logic reimplementation.",
+    "component": "test_guidance",
+    "reason": "The assertions target outcomes, but the test setup is still tightly coupled to internals: it imports specific worker modules/classes, calls internal methods (`process_event`/`get_rollup_snapshot`) in subprocess scripts, and drives a fixed settlement payload shape. That coupling effectively forces a particular implementation path (risk service must persist/recover slip stake+bettor context) and can exclude other valid implementations (for example, enriching settlement events upstream). The task instructions are otherwise clear and discoverable from the codebase, and the harness is mostly orchestration/assertion rather than a hidden business-logic reimplementation.",
+    "suggestions": [
+      "overspecification: Tests overspecify implementation details",
+      "single_solution: Multiple valid approaches exist but tests require one specific approach",
+      "overspecification: Tests overspecify implementation details"
+    ],
+    "cause": "The assertions target outcomes, but the test setup is still tightly coupled to internals: it imports specific worker modules/classes, calls internal methods (`process_event`/`get_rollup_snapshot`) in subprocess scripts, and drives a fixed settlement payload shape. That coupling effectively forces a particular implementation path (risk service must persist/recover slip stake+bettor context) and can exclude other valid implementations (for example, enriching settlement events upstream). The task instructions are otherwise clear and discoverable from the codebase, and the harness is mostly orchestration/assertion rather than a hidden business-logic reimplementation.",
+    "fix": [
+      "overspecification: Tests overspecify implementation details",
+      "single_solution: Multiple valid approaches exist but tests require one specific approach",
+      "overspecification: Tests overspecify implementation details"
+    ],
+    "keep_static": false,
+    "id": 1,
+    "gate": "specificity_probe_build_out",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T11:32:38",
+    "severity": "high"
+  },
+  {
+    "what_failed": "Verification QA runtime failure",
+    "runtime_code": "infra_runtime",
+    "reason": "[ALL 16 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:258: in test_T01_wager_settled_events_not_dropped\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:88: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc...\n======================== 16 failed, 2 passed in 31.91s =========================\nReward: 2/18 = 0.1111\nCapturing agent diff...\nDiff captured: 3198 lines",
+    "attempt": 1,
+    "autoheal_attempted": false,
+    "autoheal_succeeded": false,
+    "suggestions": [
+      "infra_runtime: [ALL 16 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:258: in test_T01_wager_settled_events_not_dropped\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:88: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc...\n======================== 16 failed, 2 passed in 31.91s =========================\nReward: 2/18 = 0.1111\nCapturing agent diff...\nDiff captured: 3198 lines\n",
+      "Non-agent fault detected in QA verification runtime.",
+      "Retry verification without rerouting to build_out."
+    ],
+    "cause": "[ALL 16 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:258: in test_T01_wager_settled_events_not_dropped\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:88: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc...\n======================== 16 failed, 2 passed in 31.91s =========================\nReward: 2/18 = 0.1111\nCapturing agent diff...\nDiff captured: 3198 lines",
+    "fix": [
+      "infra_runtime: [ALL 16 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:258: in test_T01_wager_settled_events_not_dropped\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:88: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc...\n======================== 16 failed, 2 passed in 31.91s =========================\nReward: 2/18 = 0.1111\nCapturing agent diff...\nDiff captured: 3198 lines\n",
+      "Non-agent fault detected in QA verification runtime.",
+      "Retry verification without rerouting to build_out."
+    ],
+    "keep_static": false,
+    "id": 2,
+    "gate": "verification_qa_runtime",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T11:43:49",
+    "severity": "high"
+  },
+  {
+    "what_failed": "Fairness/derivability check failed",
+    "component": "solution",
+    "reason": "Unfair findings detected; Misaligned \u2014 instruction references may not match code; Solution requires knowledge not available to the agent; Test-solution misalignment detected",
+    "suggestions": [
+      "per_test_fairness: Unfair findings detected",
+      "alignment: Misaligned \u2014 instruction references may not match code",
+      "solution_derivability: Solution requires knowledge not available to the agent",
+      "test_solution_alignment: Test-solution misalignment detected"
+    ],
+    "cause": "Unfair findings detected; Misaligned \u2014 instruction references may not match code; Solution requires knowledge not available to the agent; Test-solution misalignment detected",
+    "fix": [
+      "per_test_fairness: Unfair findings detected",
+      "alignment: Misaligned \u2014 instruction references may not match code",
+      "solution_derivability: Solution requires knowledge not available to the agent",
+      "test_solution_alignment: Test-solution misalignment detected"
+    ],
+    "keep_static": false,
+    "id": 3,
+    "gate": "fairness_qa",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T11:43:49",
+    "severity": "high"
+  },
+  {
+    "what_failed": "Verification QA runtime failure",
+    "runtime_code": "infra_runtime",
+    "reason": "[ALL 16 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:258: in test_T01_wager_settled_events_not_dropped\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:88: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc...\n======================== 16 failed, 2 passed in 31.98s =========================\nReward: 2/18 = 0.1111\nCapturing agent diff...\nDiff captured: 3198 lines",
+    "attempt": 1,
+    "autoheal_attempted": false,
+    "autoheal_succeeded": false,
+    "suggestions": [
+      "infra_runtime: [ALL 16 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:258: in test_T01_wager_settled_events_not_dropped\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:88: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc...\n======================== 16 failed, 2 passed in 31.98s =========================\nReward: 2/18 = 0.1111\nCapturing agent diff...\nDiff captured: 3198 lines\n",
+      "Non-agent fault detected in QA verification runtime.",
+      "Retry verification without rerouting to build_out."
+    ],
+    "cause": "[ALL 16 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:258: in test_T01_wager_settled_events_not_dropped\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:88: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc...\n======================== 16 failed, 2 passed in 31.98s =========================\nReward: 2/18 = 0.1111\nCapturing agent diff...\nDiff captured: 3198 lines",
+    "fix": [
+      "infra_runtime: [ALL 16 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:258: in test_T01_wager_settled_events_not_dropped\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:88: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc...\n======================== 16 failed, 2 passed in 31.98s =========================\nReward: 2/18 = 0.1111\nCapturing agent diff...\nDiff captured: 3198 lines\n",
+      "Non-agent fault detected in QA verification runtime.",
+      "Retry verification without rerouting to build_out."
+    ],
+    "keep_static": false,
+    "id": 4,
+    "gate": "verification_qa_runtime",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T11:44:24",
+    "severity": "high"
+  },
+  {
+    "what_failed": "Fairness/derivability check failed",
+    "component": "solution",
+    "reason": "Unfair findings detected; Misaligned \u2014 instruction references may not match code; Solution requires knowledge not available to the agent",
+    "suggestions": [
+      "per_test_fairness: Unfair findings detected",
+      "alignment: Misaligned \u2014 instruction references may not match code",
+      "solution_derivability: Solution requires knowledge not available to the agent"
+    ],
+    "cause": "Unfair findings detected; Misaligned \u2014 instruction references may not match code; Solution requires knowledge not available to the agent",
+    "fix": [
+      "per_test_fairness: Unfair findings detected",
+      "alignment: Misaligned \u2014 instruction references may not match code",
+      "solution_derivability: Solution requires knowledge not available to the agent"
+    ],
+    "keep_static": false,
+    "id": 5,
+    "gate": "fairness_qa",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T11:44:24",
+    "severity": "high"
+  },
+  {
+    "what_failed": "Verification QA runtime failure",
+    "runtime_code": "infra_runtime",
+    "reason": "[ALL 18 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:264: in test_T01_wager_settled_events_not_dropped\n    data = _poll(tid, jc, bettor, True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:243: in _poll\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:146: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T09_analytics_settled_slips_removed - AssertionE...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T17_analytics_exposure_rollup_after_settlement\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc..",
+    "attempt": 2,
+    "autoheal_attempted": false,
+    "autoheal_succeeded": false,
+    "suggestions": [
+      "infra_runtime: [ALL 18 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:264: in test_T01_wager_settled_events_not_dropped\n    data = _poll(tid, jc, bettor, True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:243: in _poll\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:146: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T09_analytics_settled_slips_removed - AssertionE...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T17_analytics_exposure_rollup_after_settlement\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc..",
+      "Non-agent fault detected in QA verification runtime.",
+      "Retry verification without rerouting to build_out."
+    ],
+    "cause": "[ALL 18 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:264: in test_T01_wager_settled_events_not_dropped\n    data = _poll(tid, jc, bettor, True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:243: in _poll\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:146: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T09_analytics_settled_slips_removed - AssertionE...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T17_analytics_exposure_rollup_after_settlement\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc..",
+    "fix": [
+      "infra_runtime: [ALL 18 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:264: in test_T01_wager_settled_events_not_dropped\n    data = _poll(tid, jc, bettor, True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:243: in _poll\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:146: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T09_analytics_settled_slips_removed - AssertionE...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T17_analytics_exposure_rollup_after_settlement\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc..",
+      "Non-agent fault detected in QA verification runtime.",
+      "Retry verification without rerouting to build_out."
+    ],
+    "keep_static": false,
+    "id": 6,
+    "gate": "verification_qa_runtime",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T12:26:33",
+    "severity": "high"
+  },
+  {
+    "what_failed": "Fairness/derivability check failed",
+    "component": "solution",
+    "reason": "Unfair findings detected; Misaligned \u2014 instruction references may not match code; Solution requires knowledge not available to the agent; Test-solution misalignment detected",
+    "suggestions": [
+      "per_test_fairness: Unfair findings detected",
+      "alignment: Misaligned \u2014 instruction references may not match code",
+      "solution_derivability: Solution requires knowledge not available to the agent",
+      "test_solution_alignment: Test-solution misalignment detected"
+    ],
+    "cause": "Unfair findings detected; Misaligned \u2014 instruction references may not match code; Solution requires knowledge not available to the agent; Test-solution misalignment detected",
+    "fix": [
+      "per_test_fairness: Unfair findings detected",
+      "alignment: Misaligned \u2014 instruction references may not match code",
+      "solution_derivability: Solution requires knowledge not available to the agent",
+      "test_solution_alignment: Test-solution misalignment detected"
+    ],
+    "keep_static": false,
+    "id": 7,
+    "gate": "fairness_qa",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T12:26:33",
+    "severity": "high"
+  },
+  {
+    "what_failed": "Verification QA runtime failure",
+    "severity": "high",
+    "runtime_code": "dispatch_error",
+    "reason": "Failed to build base image swe-bench/sportsbook-odds-platform-base:latest. Build output:\nERROR: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get \"http://%2Fvar%2Frun%2Fdocker.sock/_ping\": dial unix /var/run/docker.sock: connect: operation not permitted",
+    "attempt": 3,
+    "autoheal_attempted": false,
+    "autoheal_succeeded": false,
+    "suggestions": [
+      "dispatch_error: Failed to build base image swe-bench/sportsbook-odds-platform-base:latest. Build output:\nERROR: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get \"http://%2Fvar%2Frun%2Fdocker.sock/_ping\": dial unix /var/run/docker.sock: connect: operation not permitted\n",
+      "Non-agent fault detected in QA verification runtime.",
+      "Retry verification without rerouting to build_out."
+    ],
+    "cause": "Failed to build base image swe-bench/sportsbook-odds-platform-base:latest. Build output:\nERROR: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get \"http://%2Fvar%2Frun%2Fdocker.sock/_ping\": dial unix /var/run/docker.sock: connect: operation not permitted",
+    "fix": [
+      "dispatch_error: Failed to build base image swe-bench/sportsbook-odds-platform-base:latest. Build output:\nERROR: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get \"http://%2Fvar%2Frun%2Fdocker.sock/_ping\": dial unix /var/run/docker.sock: connect: operation not permitted\n",
+      "Non-agent fault detected in QA verification runtime.",
+      "Retry verification without rerouting to build_out."
+    ],
+    "keep_static": false,
+    "id": 8,
+    "gate": "verification_qa_runtime",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T12:56:54"
+  },
+  {
+    "what_failed": "Specificity evaluator runtime failure",
+    "component": "none",
+    "severity": "high",
+    "reason": "claude: evaluator runtime failure",
+    "attempt": 1,
+    "suggestions": [
+      "infra_crash: claude: evaluator runtime failure"
+    ],
+    "cause": "claude: evaluator runtime failure",
+    "fix": [
+      "infra_crash: claude: evaluator runtime failure"
+    ],
+    "keep_static": false,
+    "id": 9,
+    "gate": "specificity_qa_runtime",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T12:56:54"
+  },
+  {
+    "what_failed": "Fairness evaluator runtime failure",
+    "component": "none",
+    "severity": "high",
+    "reason": "codex eval produced no output: WARNING: proceeding, even though we could not update PATH: Read-only file system (os error 30)",
+    "attempt": 1,
+    "suggestions": [
+      "infra_crash: codex eval produced no output: WARNING: proceeding, even though we could not update PATH: Read-only file system (os error 30)"
+    ],
+    "cause": "codex eval produced no output: WARNING: proceeding, even though we could not update PATH: Read-only file system (os error 30)",
+    "fix": [
+      "infra_crash: codex eval produced no output: WARNING: proceeding, even though we could not update PATH: Read-only file system (os error 30)"
+    ],
+    "keep_static": false,
+    "id": 10,
+    "gate": "fairness_qa_runtime",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T12:56:54"
+  },
+  {
+    "what_failed": "Difficulty preservation evaluator runtime failure",
+    "component": "none",
+    "severity": "high",
+    "reason": "codex eval produced no output: WARNING: proceeding, even though we could not update PATH: Read-only file system (os error 30)",
+    "attempt": 1,
+    "suggestions": [
+      "infra_crash: codex eval produced no output: WARNING: proceeding, even though we could not update PATH: Read-only file system (os error 30)"
+    ],
+    "cause": "codex eval produced no output: WARNING: proceeding, even though we could not update PATH: Read-only file system (os error 30)",
+    "fix": [
+      "infra_crash: codex eval produced no output: WARNING: proceeding, even though we could not update PATH: Read-only file system (os error 30)"
+    ],
+    "keep_static": false,
+    "id": 11,
+    "gate": "difficulty_preservation_qa_runtime",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T12:56:54"
+  },
+  {
+    "what_failed": "Verification QA runtime failure",
+    "severity": "high",
+    "runtime_code": "missing_verifier_output",
+    "reason": "Missing verifier output: could not find verifier/test-stdout.txt (job_dir=/home/ec2-user/task-factory/.run/staging/213-3/jobs/oracle_213-3_20260324-205816-18a1, task_id=213-3); Missing verifier output: could not find verifier/test-stdout.txt (job_dir=/home/ec2-user/task-factory/.run/staging/213-3/jobs/nop_213-3_20260324-205816-a874, task_id=213-3)",
+    "attempt": 4,
+    "autoheal_attempted": true,
+    "autoheal_succeeded": true,
+    "suggestions": [
+      "missing_verifier_output: Missing verifier output: could not find verifier/test-stdout.txt (job_dir=/home/ec2-user/task-factory/.run/staging/213-3/jobs/oracle_213-3_20260324-205816-18a1, task_id=213-3); Missing verifier output: could not find verifier/test-stdout.txt (job_dir=/home/ec2-user/task-factory/.run/staging/213-3/jobs/nop_213-3_20260324-205816-a874, task_id=213-3)",
+      "Non-agent fault detected in QA verification runtime.",
+      "Retry verification without rerouting to build_out.",
+      "Docker auto-heal was attempted: succeeded"
+    ],
+    "cause": "Missing verifier output: could not find verifier/test-stdout.txt (job_dir=/home/ec2-user/task-factory/.run/staging/213-3/jobs/oracle_213-3_20260324-205816-18a1, task_id=213-3); Missing verifier output: could not find verifier/test-stdout.txt (job_dir=/home/ec2-user/task-factory/.run/staging/213-3/jobs/nop_213-3_20260324-205816-a874, task_id=213-3)",
+    "fix": [
+      "missing_verifier_output: Missing verifier output: could not find verifier/test-stdout.txt (job_dir=/home/ec2-user/task-factory/.run/staging/213-3/jobs/oracle_213-3_20260324-205816-18a1, task_id=213-3); Missing verifier output: could not find verifier/test-stdout.txt (job_dir=/home/ec2-user/task-factory/.run/staging/213-3/jobs/nop_213-3_20260324-205816-a874, task_id=213-3)",
+      "Non-agent fault detected in QA verification runtime.",
+      "Retry verification without rerouting to build_out.",
+      "Docker auto-heal was attempted: succeeded"
+    ],
+    "keep_static": false,
+    "id": 12,
+    "gate": "verification_qa_runtime",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T13:03:28"
+  },
+  {
+    "what_failed": "The task instructions are clear and discoverable from the codebase, and most assertions are outcome-focused, but the test design is not fully aligned with the required implementation path. The harness explicitly feeds enriched `WagerSettled` events with `bettor_id`/`stake_amount` and drives internal worker entrypoints, which permits passing solutions that do not implement the instructed durable slip-to-bettor/stake cross-reference in risk storage. That creates multiple materially different passing approaches and makes the harness less pure as a behavioral contract check.",
+    "component": "test_guidance",
+    "severity": "medium",
+    "reason": "The task instructions are clear and discoverable from the codebase, and most assertions are outcome-focused, but the test design is not fully aligned with the required implementation path. The harness explicitly feeds enriched `WagerSettled` events with `bettor_id`/`stake_amount` and drives internal worker entrypoints, which permits passing solutions that do not implement the instructed durable slip-to-bettor/stake cross-reference in risk storage. That creates multiple materially different passing approaches and makes the harness less pure as a behavioral contract check.",
+    "suggestions": [
+      "single_solution: Multiple valid approaches exist but tests require one specific approach",
+      "test_harness_purity: Tests include material implementation/harness logic that should live in solution/runtime",
+      "single_solution: Multiple valid approaches exist but tests require one specific approach"
+    ],
+    "cause": "The task instructions are clear and discoverable from the codebase, and most assertions are outcome-focused, but the test design is not fully aligned with the required implementation path. The harness explicitly feeds enriched `WagerSettled` events with `bettor_id`/`stake_amount` and drives internal worker entrypoints, which permits passing solutions that do not implement the instructed durable slip-to-bettor/stake cross-reference in risk storage. That creates multiple materially different passing approaches and makes the harness less pure as a behavioral contract check.",
+    "fix": [
+      "single_solution: Multiple valid approaches exist but tests require one specific approach",
+      "test_harness_purity: Tests include material implementation/harness logic that should live in solution/runtime",
+      "single_solution: Multiple valid approaches exist but tests require one specific approach"
+    ],
+    "keep_static": true,
+    "id": 13,
+    "gate": "specificity_qa",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T13:03:28"
+  },
+  {
+    "what_failed": "Fairness/derivability check failed",
+    "component": "solution",
+    "severity": "high",
+    "reason": "Misaligned \u2014 instruction references may not match code; Test-solution misalignment detected",
+    "suggestions": [
+      "alignment: Misaligned \u2014 instruction references may not match code",
+      "test_solution_alignment: Test-solution misalignment detected"
+    ],
+    "cause": "Misaligned \u2014 instruction references may not match code; Test-solution misalignment detected",
+    "fix": [
+      "alignment: Misaligned \u2014 instruction references may not match code",
+      "test_solution_alignment: Test-solution misalignment detected"
+    ],
+    "keep_static": false,
+    "id": 14,
+    "gate": "fairness_qa",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T13:03:28"
+  },
+  {
+    "what_failed": "Fairness/derivability check failed",
+    "component": "solution",
+    "severity": "medium",
+    "reason": "Unfair findings detected",
+    "suggestions": [
+      "per_test_fairness: Unfair findings detected"
+    ],
+    "cause": "Unfair findings detected",
+    "fix": [
+      "per_test_fairness: Unfair findings detected"
+    ],
+    "keep_static": true,
+    "id": 15,
+    "gate": "fairness_qa",
+    "routed_to": "build_out",
+    "timestamp": "2026-03-24T13:15:14"
+  }
+]

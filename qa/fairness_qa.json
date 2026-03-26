@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "severity": "low",
+  "findings": [
+    {
+      "check": "per_test_fairness",
+      "passed": true,
+      "detail": "Fair \u2014 all outcomes traceable"
+    },
+    {
+      "check": "alignment",
+      "passed": true,
+      "detail": "Aligned with codebase"
+    },
+    {
+      "check": "solution_derivability",
+      "passed": true,
+      "detail": "Solution is uniquely derivable from instruction + artifacts + codebase"
+    },
+    {
+      "check": "test_solution_alignment",
+      "passed": true,
+      "detail": "Tests are behavioral, solution scores 100%, null scores 0%"
+    }
+  ],
+  "responses": {
+    "fairness": {
+      "raw": "FAIR: yes\nDERIVABLE: yes\nSEVERITY: low\nFINDINGS:\n- none\nGAPS:\n- none",
+      "score": 100
+    },
+    "alignment": {
+      "raw": "ALIGNED: yes\nBEHAVIORAL_ONLY: yes\nSOLUTION_100: yes\nNULL_ZERO: yes\nSEVERITY: low\nISSUES:\n- none",
+      "score": 100
+    },
+    "derivability": {
+      "raw": "FAIR: yes\nDERIVABLE: yes\nSEVERITY: low\nFINDINGS:\n- none\nGAPS:\n- none",
+      "score": 100
+    },
+    "test_solution_alignment": {
+      "raw": "ALIGNED: yes\nBEHAVIORAL_ONLY: yes\nSOLUTION_100: yes\nNULL_ZERO: yes\nSEVERITY: low\nISSUES:\n- none",
+      "score": 100
+    }
+  },
+  "created_at": "2026-03-24T21:33:12"
+}

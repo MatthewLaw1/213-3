@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "findings": [
+    {
+      "check": "empirical_pass_rate",
+      "passed": true,
+      "detail": "Pass rate: 11.1% (< 60%) [attempt 0, threshold 60%]"
+    },
+    {
+      "check": "untested_failures",
+      "passed": false,
+      "detail": "Untested failure modes detected"
+    }
+  ],
+  "responses": {
+    "agent_failure_analysis": {
+      "raw": "FAILURE_ANALYSIS: Hidden daily\u2011loss enforcement tests failed. The agent added a `DailyBettorLoss` table and a `WagerSettled` handler in `risk-exposure-command/app/workers.py` plus a daily\u2011loss check in `risk-exposure-command/app/routes.py`, but the implementation only increments loss on `LOSS` settlements and ignores `WIN`/`PUSH` outcomes, so net loss never decreases as required. It also derives the loss day from `datetime.now(UTC)` instead of the settlement timestamp, so a settlement that occurred before UTC midnight but was processed after will be attributed to the wrong day. The daily loss records are keyed by `profile_id` and `bettor_id`, which lets a bettor\u2019s loss reset when they move profiles, violating \u201cper\u2011bettor, not per\u2011profile\u201d expectations. Additionally, `max_daily_loss` still uses `Field(gt=0)` in `risk-exposure-command/app/schemas.py`, so tests that set the ceiling to `0` to disable enforcement fail with 422 validation. The trading analytics change (removing settled slips) was implemented in the agent\u2019s copy, but if the tested build didn\u2019t include it, tests verifying that settled wagers are removed from active exposure would also fail.\n\nUNTESTED_FAILURES: yes\n\nREASONING: The visible suite doesn\u2019t exercise any of the new requirements. There are no tests that cover daily loss netting across `LOSS`/`WIN`/`PUSH`, UTC\u2011midnight reset behavior, or per\u2011bettor independence across profile changes. There are also no tests that validate the \u201cceiling = 0 disables enforcement\u201d rule or that settled wagers are removed from active\u2011slip tracking in `trading-analytics-projection/app/workers.py`. These gaps mean multiple requirement\u2011level failures can slip through even if the current tests pass."
+    }
+  },
+  "model_used": "claude-code-session",
+  "created_at": "2026-03-24T21:52:29"
+}

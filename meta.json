@@ -1,0 +1,208 @@
+{
+  "task_id": "213-3",
+  "status": "post_human_qa",
+  "axis": "vertical",
+  "task_type": "service_extraction",
+  "scoring_mode": "gradient",
+  "generation_agent": "claude",
+  "stack_id": 0,
+  "env_source_path": "/home/ec2-user/china1/generated-codebases/sportsbook-odds-platform",
+  "wiki_path": "/home/ec2-user/task-factory/wiki",
+  "batch_id": "213",
+  "child_index": 3,
+  "parent": null,
+  "children": [],
+  "difficulty_score": null,
+  "pass_rate": 0.111,
+  "change_summary": null,
+  "awaiting_human": true,
+  "human_notified_at": "2026-03-24 13:52:29.154426",
+  "created_at": "2026-03-24T15:49:22",
+  "updated_at": "2026-03-24T21:52:29",
+  "section_statuses": {
+    "combined": {
+      "difficulty_qa": "pending",
+      "fairness_qa": "pending",
+      "human_qa": "pending",
+      "difficulty_score": null,
+      "difficulty_claude_eval_id": "1774369270-14f46c-claude-diff",
+      "difficulty_codex_eval_id": "1774369270-14f46c-codex-diff",
+      "fairness_claude_eval_id": "1774369270-14f46c-claude-fair",
+      "fairness_codex_eval_id": "1774369270-14f46c-codex-fair",
+      "arbitration_id": "1774369270-14f46c-arb"
+    }
+  },
+  "fairness_failures": 2,
+  "fairness_canonical_findings": "Canonical fairness findings:\n- reason: Unfair findings detected; Misaligned \u2014 instruction references may not match code; Solution requires knowledge not available to the agent\n- per_test_fairness: Unfair findings detected\n- alignment: Misaligned \u2014 instruction references may not match code\n- solution_derivability: Solution requires knowledge not available to the agent",
+  "fairness_fixed_mode": true,
+  "build_rerun_sections": [
+    "solution"
+  ],
+  "build_rerun_context": {
+    "source_gate": "verification_qa_runtime+fairness_qa",
+    "gate_results": [
+      {
+        "error": "verification_failed",
+        "verification_failed": true,
+        "oracle_score": 0.0,
+        "null_score": 0.0,
+        "verification_errors": [
+          "Oracle solution failed: score 0.0% (expected 100%). Failed tests: test_T01_wager_settled_events_not_dropped, test_T02_end_to_end_submission_rejection, test_T03_settlements_drive_daily_loss_not_bet_placement, test_T04_loss_equals_stake_minus_settled, test_T05_win_grade_reduces_net_daily_loss, test_T06_push_grade_zero_effect, test_T07_utc_day_boundary_scoping, test_T08_per_bettor_isolation, test_T09_analytics_settled_slips_removed, test_T10_recalc_breached_from_daily_loss_not_exposure, test_T11_multiple_loss_settlements_accumulate, test_T12_partial_win_still_positive_loss, test_T13_large_win_offsets_losses_below_ceiling, test_T14_two_profiles_different_ceilings, test_T15_recalc_allowed_false_when_breached, test_T16_bettor_slip_mapping_enables_loss_tracking, test_T17_analytics_exposure_rollup_after_settlement, test_T18_three_service_chain"
+        ],
+        "oracle_detail": "[First of 18 failure(s)]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:266: in test_T01_wager_settled_events_not_dropped\n    assert result.get(\"breached\") is True, (\nE   AssertionError: Expected breached=True after LOSS settlement of $300 with max_daily_loss=$200, got {'profile_id': '7f8e09cf-0cf9-45f1-a2bb-2aac593632f7', 'market_id': None, 'total_exposure': '10', 'potential_payout': '0', 'exposure_ratio': '0.000100', 'breached': False, 'effective_limit': '100000.00', 'policy_multiplier': '1'}\nE   assert False is True\nE    +  where False = <built-in method get of dict object at 0x7fd159d86340>('breached')\nE    +    where <built-in method get of dict object at 0x7fd159d86340> = {'breached': False, 'effective_limit': '100000.00', 'exposure_ratio': '0.000100', 'market_id': None, ...}.get\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: Exp...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: E...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: Expec...\nFAILED test_outputs.py::test_T09_analytics_settled_slips_removed - AssertionE...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T17_analytics_exposure_rollup_after_settlement\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: Expect..",
+        "null_detail": "[ALL 18 tests fail \u2014 same root cause: Internal Server Error, assert 500 ==. Likely infrastructure/startup issue, not individual logic bugs.]\n__________________ test_T01_wager_settled_events_not_dropped ___________________\ntest_outputs.py:264: in test_T01_wager_settled_events_not_dropped\n    data = _poll(tid, jc, bettor, True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:243: in _poll\n    data = _recalc(tid, jc, bettor_id=bettor)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_outputs.py:146: in _recalc\n    assert r.status_code == 200, f\"recalc: {r.status_code} {r.text[:300]}\"\nE   AssertionError: recalc: 500 Internal Server Error\nE   assert 500 == 200\nE    +  where 500 = <Response [500 Internal Server Error]>.status_code\nshort test summary info ============================\nFAILED test_outputs.py::test_T01_wager_settled_events_not_dropped - Assertion...\nFAILED test_outputs.py::test_T02_end_to_end_submission_rejection - AssertionE...\nFAILED test_outputs.py::test_T03_settlements_drive_daily_loss_not_bet_placement\nFAILED test_outputs.py::test_T04_loss_equals_stake_minus_settled - AssertionE...\nFAILED test_outputs.py::test_T05_win_grade_reduces_net_daily_loss - Assertion...\nFAILED test_outputs.py::test_T06_push_grade_zero_effect - AssertionError: rec...\nFAILED test_outputs.py::test_T07_utc_day_boundary_scoping - AssertionError: r...\nFAILED test_outputs.py::test_T08_per_bettor_isolation - AssertionError: recal...\nFAILED test_outputs.py::test_T09_analytics_settled_slips_removed - AssertionE...\nFAILED test_outputs.py::test_T10_recalc_breached_from_daily_loss_not_exposure\nFAILED test_outputs.py::test_T11_multiple_loss_settlements_accumulate - Asser...\nFAILED test_outputs.py::test_T12_partial_win_still_positive_loss - AssertionE...\nFAILED test_outputs.py::test_T13_large_win_offsets_losses_below_ceiling - Ass...\nFAILED test_outputs.py::test_T14_two_profiles_different_ceilings - AssertionE...\nFAILED test_outputs.py::test_T15_recalc_allowed_false_when_breached - Asserti...\nFAILED test_outputs.py::test_T16_bettor_slip_mapping_enables_loss_tracking - ...\nFAILED test_outputs.py::test_T17_analytics_exposure_rollup_after_settlement\nFAILED test_outputs.py::test_T18_three_service_chain - AssertionError: recalc..",
+        "message": "Oracle solution failed: score 0.0% (expected 100%). Failed tests: test_T01_wager_settled_events_not_dropped, test_T02_end_to_end_submission_rejection, test_T03_settlements_drive_daily_loss_not_bet_placement, test_T04_loss_equals_stake_minus_settled, test_T05_win_grade_reduces_net_daily_loss, test_T06_push_grade_zero_effect, test_T07_utc_day_boundary_scoping, test_T08_per_bettor_isolation, test_T09_analytics_settled_slips_removed, test_T10_recalc_breached_from_daily_loss_not_exposure, test_T11_multiple_loss_settlements_accumulate, test_T12_partial_win_still_positive_loss, test_T13_large_win_offsets_losses_below_ceiling, test_T14_two_profiles_different_ceilings, test_T15_recalc_allowed_false_when_breached, test_T16_bettor_slip_mapping_enables_loss_tracking, test_T17_analytics_exposure_rollup_after_settlement, test_T18_three_service_chain",
+        "runtime_fault": false,
+        "runtime_code": "",
+        "runtime_reason": "",
+        "autoheal_attempted": false,
+        "autoheal_succeeded": false,
+        "run_id": "20260324-202009-832c",
+        "gate": "verification_qa",
+        "passed": false,
+        "keep_static": false
+      },
+      {
+        "passed": true,
+        "component": "none",
+        "reason": "Tests are black-box (HTTP + SNS/SQS) and assert observable behavior only; no internal names or file paths are required. Instruction + codebase clearly expose the gaps (max_daily_loss unused, WagerSettled dropped, payload lacks bettor/stake) and specify loss formula and UTC scoping, so a skilled agent can converge. The harness only sets up events and checks API responses/analytics rollups, not business logic. Multiple implementation paths (e.g., enrich settlement events vs. store slip mapping) would still satisfy the behavioral checks, so tests do not force a single internal approach.",
+        "findings": [
+          {
+            "check": "overspecification",
+            "passed": true,
+            "detail": "Tests are behavioral-only",
+            "agent": "claude"
+          },
+          {
+            "check": "single_solution",
+            "passed": true,
+            "detail": "Single clear solution exists",
+            "agent": "claude"
+          },
+          {
+            "check": "instruction_sufficiency",
+            "passed": true,
+            "detail": "Instruction sufficiently constrains solution",
+            "agent": "claude"
+          },
+          {
+            "check": "test_harness_purity",
+            "passed": true,
+            "detail": "Tests are assertion-harness only (no hidden implementation layer)",
+            "agent": "claude"
+          },
+          {
+            "check": "overspecification",
+            "passed": true,
+            "detail": "Tests are behavioral-only",
+            "agent": "codex"
+          },
+          {
+            "check": "single_solution",
+            "passed": true,
+            "detail": "Single clear solution exists",
+            "agent": "codex"
+          },
+          {
+            "check": "instruction_sufficiency",
+            "passed": true,
+            "detail": "Instruction sufficiently constrains solution",
+            "agent": "codex"
+          },
+          {
+            "check": "test_harness_purity",
+            "passed": true,
+            "detail": "Tests are assertion-harness only (no hidden implementation layer)",
+            "agent": "codex"
+          }
+        ],
+        "eval_ids": {
+          "claude": "1774383311-324a18-claude-spec",
+          "codex": "1774383311-324a18-codex-spec"
+        },
+        "claude_passed": true,
+        "codex_passed": true,
+        "runtime_fault": false,
+        "runtime_reason": "",
+        "runtime_code": "",
+        "created_at": "2026-03-24T20:26:33",
+        "gate": "specificity_qa",
+        "keep_static": true
+      },
+      {
+        "passed": false,
+        "findings": [
+          {
+            "check": "per_test_fairness",
+            "passed": false,
+            "detail": "Unfair findings detected"
+          },
+          {
+            "check": "alignment",
+            "passed": false,
+            "detail": "Misaligned \u2014 instruction references may not match code"
+          },
+          {
+            "check": "solution_derivability",
+            "passed": false,
+            "detail": "Solution requires knowledge not available to the agent"
+          },
+          {
+            "check": "test_solution_alignment",
+            "passed": false,
+            "detail": "Test-solution misalignment detected"
+          }
+        ],
+        "responses": {
+          "fairness": {
+            "raw": "FAIR: no\nDERIVABLE: no\nFINDINGS:\n- The instruction explicitly allows either enriching `WagerSettled` events or persisting a slip\u2192bettor/stake cross\u2011reference; if tests only accept the cross\u2011reference model (`BettorSlipRecord`/`BettorDailyLoss`), they would penalize another valid approach.\n- The solution spec adds non\u2011required implementation details (specific ORM model names/fields, settlement ExposureSnapshot auditing, analytics daily loss accumulation) that are not in acceptance criteria; tests tied to those details would rely on tokens absent from instruction/artifacts.\nGAPS:\n- The instruction does not uniquely specify new table names or the exact data\u2011model shape for daily loss persistence, so a skilled engineer could implement a different but valid schema and still satisfy all stated requirements.",
+            "score": 0
+          },
+          "alignment": {
+            "raw": "ALIGNED: no\nBEHAVIORAL_ONLY: yes\nSOLUTION_100: no\nNULL_ZERO: yes\nISSUES:\n- The codebase uses stubbed `common.events.publish_event` and in-memory `SQSConsumer` buffers; there is no SNS/SQS/LocalStack integration, so the tests\u2019 SNS publishes never reach risk-exposure or trading-analytics, and settlement/betslip processing won\u2019t occur.\n- Background workers are disabled by default (`settings.enable_background_workers` is never set from env), so even with code changes, risk-exposure won\u2019t process events unless manually enabled; tests assume workers are running.\n- The solution script targets `/workspace/...` paths that do not exist in this repo (cwd is `/home/ec2-user/...`), so the proposed changes would not be applied as written.",
+            "score": 0
+          },
+          "derivability": {
+            "raw": "FAIR: no\nDERIVABLE: no\nFINDINGS:\n- The instruction explicitly allows either enriching `WagerSettled` events or persisting a slip\u2192bettor/stake cross\u2011reference; if tests only accept the cross\u2011reference model (`BettorSlipRecord`/`BettorDailyLoss`), they would penalize another valid approach.\n- The solution spec adds non\u2011required implementation details (specific ORM model names/fields, settlement ExposureSnapshot auditing, analytics daily loss accumulation) that are not in acceptance criteria; tests tied to those details would rely on tokens absent from instruction/artifacts.\nGAPS:\n- The instruction does not uniquely specify new table names or the exact data\u2011model shape for daily loss persistence, so a skilled engineer could implement a different but valid schema and still satisfy all stated requirements.",
+            "score": 0
+          },
+          "test_solution_alignment": {
+            "raw": "ALIGNED: no\nBEHAVIORAL_ONLY: yes\nSOLUTION_100: no\nNULL_ZERO: yes\nISSUES:\n- The codebase uses stubbed `common.events.publish_event` and in-memory `SQSConsumer` buffers; there is no SNS/SQS/LocalStack integration, so the tests\u2019 SNS publishes never reach risk-exposure or trading-analytics, and settlement/betslip processing won\u2019t occur.\n- Background workers are disabled by default (`settings.enable_background_workers` is never set from env), so even with code changes, risk-exposure won\u2019t process events unless manually enabled; tests assume workers are running.\n- The solution script targets `/workspace/...` paths that do not exist in this repo (cwd is `/home/ec2-user/...`), so the proposed changes would not be applied as written.",
+            "score": 0
+          }
+        },
+        "created_at": "2026-03-24T20:26:33",
+        "gate": "fairness_qa",
+        "keep_static": false
+      },
+      {
+        "passed": true,
+        "findings": [
+          {
+            "check": "llm_preservation_check",
+            "passed": true,
+            "detail": "LLM confirmed difficulty preserved"
+          },
+          {
+            "check": "latest_component",
+            "passed": true,
+            "detail": "Latest component: none"
+          },
+          {
+            "check": "no_repeated_issues",
+            "passed": true,
+            "detail": "No repeated issues"
+          }
+        ],
+        "responses": {
+          "preservation_check": {
+            "raw": "PRESERVED: yes  \nREASONING: The only recorded evaluation (2026-03-24T08:21:16) has `component=none`, so by the rules difficulty is preserved. I could not verify the current task state because `instruction.md`, `test_guidance.md`, and `combined_spec.md` are not present in the workspace, so there is nothing to read to confirm changes.  \nREPEATED_ISSUES: none"
+          }
+        },
+        "created_at": "2026-03-24T20:26:33",
+        "gate": "difficulty_preservation_qa",
+        "keep_static": true
+      }
+    ]
+  }
+}

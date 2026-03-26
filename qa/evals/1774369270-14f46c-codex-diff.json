@@ -1,0 +1,23 @@
+{
+  "qa_type": "difficulty",
+  "agent_type": "codex",
+  "status": "completed",
+  "passed": true,
+  "findings": [
+    {
+      "check": "pass_rate",
+      "passed": true,
+      "detail": "Estimated pass rate: 21%"
+    },
+    {
+      "check": "component",
+      "passed": true,
+      "detail": "No weak component identified"
+    }
+  ],
+  "raw_output": "```json\n{\n  \"pass_rate\": 21,\n  \"component\": \"none\",\n  \"reason\": \"Difficulty is appropriate: the task requires cross-service reasoning (risk gate, settlement processing, analytics cleanup), durable per-bettor UTC-day aggregation, and correct net-loss math for win/loss/push outcomes. The main trap is implementing a superficial submission check without correctly plumbing settlement stake/payout data and daily reset semantics, plus forgetting to retire settled slips from active analytics state. Claude Sonnet 4.6 would likely complete the obvious gate and part of event handling, but miss at least one subtle edge (sign handling on winnings, per-bettor isolation under shared profile, or UTC rollover), leading to partial test pass.\"\n}\n```",
+  "estimated_pass_rate": 21,
+  "elapsed_sec": 8.1,
+  "eval_id": "1774369270-14f46c-codex-diff",
+  "created_at": "2026-03-24T16:21:10"
+}

@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "claude",
+  "status": "completed",
+  "passed": true,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": true,
+      "detail": "Tests are behavioral-only"
+    },
+    {
+      "check": "single_solution",
+      "passed": true,
+      "detail": "Single clear solution exists"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": true,
+      "detail": "Tests are assertion-harness only (no hidden implementation layer)"
+    }
+  ],
+  "raw_output": "{\"passed\":true,\"component\":\"none\",\"reason\":\"Tests are black-box (HTTP + SNS/SQS) and assert observable behavior only; no internal names or file paths are required. Instruction + codebase clearly expose the gaps (max_daily_loss unused, WagerSettled dropped, payload lacks bettor/stake) and specify loss formula and UTC scoping, so a skilled agent can converge. The harness only sets up events and checks API responses/analytics rollups, not business logic. Multiple implementation paths (e.g., enrich settlement events vs. store slip mapping) would still satisfy the behavioral checks, so tests do not force a single internal approach.\",\"overspecification\":false,\"single_solution\":true,\"instruction_sufficiency\":true,\"test_harness_purity\":true}",
+  "elapsed_sec": 264.8,
+  "eval_id": "1774383311-324a18-claude-spec",
+  "created_at": "2026-03-24T20:15:11"
+}

@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "codex",
+  "status": "completed",
+  "passed": false,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": true,
+      "detail": "Tests are behavioral-only"
+    },
+    {
+      "check": "single_solution",
+      "passed": false,
+      "detail": "Multiple valid approaches exist but tests require one specific approach"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": true,
+      "detail": "Tests are assertion-harness only (no hidden implementation layer)"
+    }
+  ],
+  "raw_output": "I\u2019m evaluating the task by inspecting the actual code and test harness directly, starting with the full `tests/test_outputs.py` and the relevant service implementations to see whether assertions are behavioral or tied to internals.I hit a path mismatch (`tests/test_outputs.py` is not at repo root), so I\u2019m locating the actual evaluation test file and then reading it end-to-end.I found the repository\u2019s normal test folder, but not the task artifacts shown in your prompt. I\u2019m now searching the evaluation staging directory to inspect the exact `instruction.md` and `test_outputs.py` used for this task.I\u2019ve confirmed those task artifacts are not stored in this checkout, so I\u2019m validating against the live service code directly to check whether the test expectations in your prompt are discoverable from implementation gaps. Next I\u2019m reading risk and analytics worker/routes/models flows.I\u2019ve verified the core code gaps (daily-loss field inert, settlement event dropped, analytics not clearing settled slips). I\u2019m now trying to locate the exact full hidden `test_outputs.py` in the environment to assess whether it embeds implementation, since your prompt only shows a truncated excerpt.I now have the full test file location and I\u2019m reading the remainder to confirm whether any tests enforce hidden internals beyond behavioral outcomes.{\"passed\":false,\"component\":\"test_guidance\",\"severity\":\"medium\",\"reason\":\"The suite is largely behavioral, but alignment is underconstrained: it consistently supplies `bettor_id` and `stake_amount` on `WagerSettled`, so the instructed durable slip->bettor/stake cross-reference is not actually required to pass; it also does not truly verify UTC-midnight reset (only same-day accumulation) and skips direct bet-submission-path enforcement checks. That leaves multiple materially different implementations able to pass, so single-solution alignment is not achieved.\",\"overspecification\":false,\"single_solution\":false,\"instruction_sufficiency\":true,\"test_harness_purity\":true}",
+  "elapsed_sec": 223.0,
+  "eval_id": "1774386099-0db6dc-codex-spec",
+  "created_at": "2026-03-24T21:01:39"
+}

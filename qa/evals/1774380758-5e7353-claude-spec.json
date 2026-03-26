@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "claude",
+  "status": "completed",
+  "passed": false,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": false,
+      "detail": "Tests overspecify implementation details"
+    },
+    {
+      "check": "single_solution",
+      "passed": false,
+      "detail": "Multiple valid approaches exist but tests require one specific approach"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": true,
+      "detail": "Tests are assertion-harness only (no hidden implementation layer)"
+    }
+  ],
+  "raw_output": "I\u2019m evaluating the task against the four criteria by reading the full `instruction.md`, `tests/test_outputs.py`, and the relevant service code paths those tests exercise. I\u2019ll map each assertion to externally observable behavior versus internal implementation coupling.I\u2019ve indexed the repository and next I\u2019m opening the evaluation artifacts under `tests/` plus the core service files to verify whether the tests enforce behavior or internal implementation specifics.I hit a shell profile issue from login-mode commands; I\u2019ll continue with non-login shell commands so file discovery is reliable and reproducible.I confirmed the working tree and I\u2019m now tracing the exact runtime paths: risk profile limits, recalc gate logic, worker event handling, and bet-slip submission behavior. This will let me judge test-to-instruction alignment precisely.I\u2019ve validated the primary code paths; next I\u2019m searching the broader workspace for the exact evaluation artifacts (full `instruction.md` and `test_outputs.py`) so the assessment is based on the complete test harness, not just the excerpt.{\"passed\":false,\"component\":\"test_guidance\",\"reason\":\"The assertions target outcomes, but the test setup is still tightly coupled to internals: it imports specific worker modules/classes, calls internal methods (`process_event`/`get_rollup_snapshot`) in subprocess scripts, and drives a fixed settlement payload shape. That coupling effectively forces a particular implementation path (risk service must persist/recover slip stake+bettor context) and can exclude other valid implementations (for example, enriching settlement events upstream). The task instructions are otherwise clear and discoverable from the codebase, and the harness is mostly orchestration/assertion rather than a hidden business-logic reimplementation.\",\"overspecification\":true,\"single_solution\":false,\"instruction_sufficiency\":true,\"test_harness_purity\":true}",
+  "elapsed_sec": 219.6,
+  "eval_id": "1774380758-5e7353-claude-spec",
+  "created_at": "2026-03-24T19:32:38"
+}

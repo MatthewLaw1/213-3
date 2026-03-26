@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "claude",
+  "status": "completed",
+  "passed": true,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": true,
+      "detail": "Tests are behavioral-only"
+    },
+    {
+      "check": "single_solution",
+      "passed": true,
+      "detail": "Single clear solution exists"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": true,
+      "detail": "Tests are assertion-harness only (no hidden implementation layer)"
+    }
+  ],
+  "raw_output": "{\"passed\":true,\"component\":\"none\",\"severity\":\"low\",\"reason\":\"Explored risk-exposure, wager-settlement, and trading-analytics. The tests exercise public HTTP endpoints and actual worker event processing via subprocess without pinning internal names or file paths, so no overspecification. The instruction and codebase clearly expose the missing WagerSettled handling, daily-loss enforcement, UTC reset, and analytics cleanup, so a skilled agent can converge. The harness is a thin wrapper around real components and does not implement product logic. Minor note: tests accept bettor/stake in WagerSettled payload so the slip->bettor cross-reference isn\u2019t strictly enforced, but this is lenient rather than misaligned.\",\"overspecification\":false,\"single_solution\":true,\"instruction_sufficiency\":true,\"test_harness_purity\":true}",
+  "elapsed_sec": 226.8,
+  "eval_id": "1774386058-955cd3-claude-spec",
+  "created_at": "2026-03-24T21:00:58"
+}

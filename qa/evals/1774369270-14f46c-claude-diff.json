@@ -1,0 +1,23 @@
+{
+  "qa_type": "difficulty",
+  "agent_type": "claude",
+  "status": "completed",
+  "passed": true,
+  "findings": [
+    {
+      "check": "pass_rate",
+      "passed": true,
+      "detail": "Estimated pass rate: 25%"
+    },
+    {
+      "check": "component",
+      "passed": true,
+      "detail": "No weak component identified"
+    }
+  ],
+  "raw_output": "```json\n{\n    \"pass_rate\": 25,\n    \"component\": \"none\",\n    \"reason\": \"Task has good difficulty through multiple non-obvious traps: (1) WagerSettled events silently fall through to 'unknown_event_type' in risk worker\u2014agent must discover the handler gap despite settlement queue being defined; (2) per-bettor tracking is architecturally absent\u2014risk-exposure-command tracks by profile, not bettor, and bettor_id is never stored from BetSlipSubmitted events; (3) WagerSettled event payload from wager-settlement-command includes settled_amount/grade but NOT stake_amount, requiring stake lookup or prior tracking; (4) three different service architectures (SQLAlchemy async, in-memory dicts, route-based dispatch) require different modification approaches; (5) net loss formula requires correct handling of win (payout-stake reduction) vs loss (stake increase) vs push (neutral); (6) dual-gate enforcement (exposure ratio AND daily loss) in recalc endpoint. Sonnet would likely get analytics settled-slip cleanup (~75% of those tests) and basic recalc modification (~40%) but struggle with correct event handler wiring, per-bettor tracking, and stake resolution for settlements.\"\n}\n```",
+  "estimated_pass_rate": 25,
+  "elapsed_sec": 109.1,
+  "eval_id": "1774369270-14f46c-claude-diff",
+  "created_at": "2026-03-24T16:21:10"
+}

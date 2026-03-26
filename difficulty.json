@@ -1,0 +1,93 @@
+{
+  "estimated_pass_rate": 15,
+  "reason": "Agent must discover 6 non-obvious cross-service gaps (unused model field, silently dropped events, missing event payload fields, one-way enforcement gate) across 4 services before any implementation can succeed \u2014 missing any single link produces silently wrong behavior.",
+  "component_captures": {
+    "instruction": {
+      "must_capture": [
+        "Must describe the feature in PM/business voice: 'enforce daily loss limits when bettors accumulate too many realized losses' \u2014 NOT as engineering steps",
+        "Must NOT name specific files, handlers, or model fields (e.g., must not say 'add handler in workers.py' or 'use max_daily_loss field')",
+        "Must NOT reveal that WagerSettled events are silently dropped \u2014 agent must discover this",
+        "Must NOT reveal that stake_amount and bettor_id are missing from the WagerSettled event payload",
+        "Must require investigation across at least 4 services (risk-exposure-command, bet-slip-command, wager-settlement-command, trading-analytics-projection) but code changes only in 2-3 (bet-slip-command needs no code changes since it already sends bettor_id and checks breached)",
+        "Must describe symptoms/outcomes (bettors can keep betting after heavy losses, daily loss not tracked in analytics) not engineering causes"
+      ],
+      "difficulty_threats": [
+        "Naming specific files, functions, or model fields collapses investigation to simple search-and-modify",
+        "Describing the WagerSettled gap directly eliminates the hardest discovery step",
+        "Providing the loss calculation formula (stake - settled_amount) removes the settled_amount vs stake trap",
+        "Explicitly listing which events need new handlers turns investigation into a checklist"
+      ]
+    },
+    "artifacts": {
+      "must_capture": [
+        "Must include realistic day-to-day context (ticket progress, slack discussions) with signal about 'daily loss' or 'responsible gambling' buried in routine noise",
+        "Must include a Slack thread where someone mentions 'the max_daily_loss field we added months ago' in passing, naturally within other discussion",
+        "Must include deployment logs or config showing risk profiles being created WITH max_daily_loss values but no enforcement visible in monitoring",
+        "Must NOT cluster all daily-loss signal in one artifact \u2014 spread across 3+ artifacts with varying relevance"
+      ],
+      "difficulty_threats": [
+        "Putting all signal in one obvious ticket or message eliminates the search cost",
+        "Using technical language like 'WagerSettled handler missing' in artifacts reveals the answer",
+        "Having a ticket that says 'wire up max_daily_loss enforcement' is too direct \u2014 use business language"
+      ]
+    },
+    "cheat_sheet": {
+      "must_capture": [
+        "Must document all 6 insights from the insight chain with exact file paths and line numbers",
+        "Must include the complete data flow: BetSlipSubmitted \u2192 BettorSlipRecord \u2192 WagerSettled \u2192 BettorDailyLoss \u2192 recalc gate",
+        "Must explain the WagerSettled silent drop mechanism (falls through else branch at workers.py:162)",
+        "Must document that bettor_id is already sent in the recalc client payload (risk_exposure_command_client.py:44) but is dropped by normalize_exposure_payload (normalization.py:21-55) \u2014 the gap is in normalization, not the client",
+        "Must document that the recalc must set breached=True for daily loss (not a separate field) because bet-slip-command only checks breached/allowed"
+      ],
+      "difficulty_threats": [
+        "Omitting the BettorSlipRecord requirement leaves the solution incomplete (no way to get bettor_id/stake from WagerSettled)",
+        "Not specifying that breached must be the enforcement mechanism means the agent might add a separate field that's ignored"
+      ]
+    },
+    "solution": {
+      "must_capture": [
+        "Must create BettorDailyLoss and BettorSlipRecord models in risk-exposure-command",
+        "Must add _handle_wager_settled handler in risk-exposure-command workers.py process_event chain",
+        "Must modify _handle_betslip_submitted to store BettorSlipRecord with slip_id, bettor_id, stake_amount",
+        "Must modify recalculate_exposure in routes.py to check daily loss against max_daily_loss",
+        "Must recognize bettor_id is already sent by RiskExposureCommandClient (line 44) but dropped during normalization \u2014 the fix is adding bettor_id extraction to normalize_exposure_payload or accessing normalized['raw']['bettor_id']",
+        "Must add bettor_id extraction to normalize_exposure_payload in normalization.py",
+        "Must add WagerSettled branch to trading-analytics-projection process_message"
+      ],
+      "difficulty_threats": [
+        "Solution that only modifies risk-exposure-command without fixing normalization leaves bettor_id inaccessible in the recalc endpoint (bettor_id is already sent by bet-slip-command client but stripped during normalization)",
+        "Solution that adds a separate recalc response field instead of using breached=True leaves the gate broken"
+      ]
+    },
+    "test_guidance": {
+      "must_capture": [
+        "Must include a test that verifies daily loss blocks submission ONLY after settlements push net loss above the ceiling (not just on bet placement)",
+        "Must include a test that WagerSettled events are processed (not silently dropped) by risk-exposure-command",
+        "Must include a test for the settled_amount vs stake_amount distinction (loss = stake - settled, not settled alone)",
+        "Must include a test that WIN grade reduces net daily loss (not just LOSS increases it)",
+        "Must include a test that PUSH grade does not affect daily loss",
+        "Must include a test for UTC day boundary reset",
+        "Must include a test that daily loss is per-bettor not per-profile",
+        "Must include a test that trading-analytics-projection removes settled slips from active tracking",
+        "Tests must exercise at least 3 services end-to-end: wager-settlement-command \u2192 risk-exposure-command \u2192 bet-slip-command submission check"
+      ],
+      "difficulty_threats": [
+        "Tests that only check risk-exposure-command in isolation miss the cross-service integration failures",
+        "Tests that check for field existence rather than behavioral outcomes pass for null agent",
+        "Tests that don't verify the settled_amount trap miss the most common implementation error"
+      ]
+    }
+  },
+  "created_at": "2026-03-24T15:49:22",
+  "updated_by": [
+    "rough_spec_stage",
+    "synthesizer"
+  ],
+  "qa_evaluations": [
+    {
+      "component": "none",
+      "reason": "",
+      "evaluated_at": "2026-03-24T08:21:16"
+    }
+  ]
+}

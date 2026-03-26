@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "findings": [
+    {
+      "check": "file_present:instruction.md",
+      "passed": true,
+      "detail": "Found: instruction.md"
+    },
+    {
+      "check": "file_present:tests/test_outputs.py",
+      "passed": true,
+      "detail": "Found: tests/test_outputs.py"
+    },
+    {
+      "check": "file_present:solution/solve.sh",
+      "passed": true,
+      "detail": "Found: solution/solve.sh"
+    },
+    {
+      "check": "test_function_count",
+      "passed": true,
+      "detail": "test_outputs.py has 18 test functions (min 5)"
+    },
+    {
+      "check": "docker_compose_main",
+      "passed": true,
+      "detail": "'main' service found in docker-compose.yaml"
+    },
+    {
+      "check": "env_source_path_raw",
+      "passed": true,
+      "detail": "/home/ec2-user/china1/generated-codebases/sportsbook-odds-platform"
+    },
+    {
+      "check": "env_source_candidates_checked",
+      "passed": true,
+      "detail": "/home/ec2-user/china1/generated-codebases/sportsbook-odds-platform/harbor.json"
+    },
+    {
+      "check": "env_source_selected",
+      "passed": true,
+      "detail": "/home/ec2-user/china1/generated-codebases/sportsbook-odds-platform"
+    },
+    {
+      "check": "harbor_json_present",
+      "passed": true,
+      "detail": "harbor.json found at /home/ec2-user/china1/generated-codebases/sportsbook-odds-platform/harbor.json"
+    },
+    {
+      "check": "harbor_json_image",
+      "passed": true,
+      "detail": "image.tag=swe-bench/sportsbook-odds-platform-base:latest"
+    },
+    {
+      "check": "harbor_json_services",
+      "passed": true,
+      "detail": "10 services, ports unique, schemas valid"
+    },
+    {
+      "check": "harbor_compose_image_match",
+      "passed": true,
+      "detail": "docker-compose references swe-bench/sportsbook-odds-platform-base:latest or uses build"
+    }
+  ],
+  "created_at": "2026-03-24T20:03:32"
+}

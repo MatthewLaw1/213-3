@@ -1,0 +1,48 @@
+{
+  "qa_type": "fairness",
+  "agent_type": "claude",
+  "status": "completed",
+  "passed": true,
+  "findings": [
+    {
+      "check": "fairness_fundamental",
+      "passed": true,
+      "detail": "Fair"
+    },
+    {
+      "check": "fairness_instruction",
+      "passed": true,
+      "detail": "Fair"
+    },
+    {
+      "check": "fairness_artifacts",
+      "passed": true,
+      "detail": "Fair"
+    },
+    {
+      "check": "fairness_cheat_sheet",
+      "passed": true,
+      "detail": "Fair"
+    },
+    {
+      "check": "fairness_solution",
+      "passed": true,
+      "detail": "Fair"
+    },
+    {
+      "check": "fairness_test_guidance",
+      "passed": true,
+      "detail": "Fair"
+    },
+    {
+      "check": "solution_derivability",
+      "passed": true,
+      "detail": "Solution is derivable"
+    }
+  ],
+  "raw_output": "```json\n{\n    \"fair\": true,\n    \"reasoning\": \"The task is well-structured and fully derivable from the instruction and baseline codebase. All three changes (daily loss ceiling enforcement, settlement event handling in risk service, settled slip cleanup in analytics) correspond to clearly observable gaps in the existing code: (1) RiskProfile.max_daily_loss field exists but is never checked in the /risk/recalc endpoint, (2) the risk worker has a settlement queue consumer configured but no handler for WagerSettled events (falls through to unknown_event_type), (3) trading-analytics-projection handles WagerVoided but not WagerSettled for slip removal. The instruction clearly specifies net loss computation rules and explicitly hints that stake_amount may be missing from settlement events. The solution path is fully discoverable through code exploration.\",\n    \"solution_derivable\": true,\n    \"derivability_gaps\": [],\n    \"violators\": {\n        \"fundamental\": {\"unfair\": false, \"reason\": \"\"},\n        \"instruction\": {\"unfair\": false, \"reason\": \"\"},\n        \"artifacts\": {\"unfair\": false, \"reason\": \"\"},\n        \"cheat_sheet\": {\"unfair\": false, \"reason\": \"\"},\n        \"solution\": {\"unfair\": false, \"reason\": \"\"},\n        \"test_guidance\": {\"unfair\": false, \"reason\": \"\"}\n    }\n}\n```",
+  "estimated_pass_rate": null,
+  "elapsed_sec": 92.3,
+  "eval_id": "1774369270-14f46c-claude-fair",
+  "created_at": "2026-03-24T16:21:10"
+}

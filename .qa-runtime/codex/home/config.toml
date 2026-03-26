@@ -1,0 +1,32 @@
+model = "gpt-5.3-codex"
+model_provider = "azure"
+model_reasoning_effort = "xhigh"
+
+[model_providers.azure]
+name = "Azure OpenAI"
+base_url = "https://danie-mlhqtu6o-swedencentral.cognitiveservices.azure.com/openai/v1"
+env_key = "AZURE_OPENAI_API_KEY"
+wire_api = "responses"
+query = { api-version = "2025-04-01-preview" }
+
+[projects."/home/ec2-user"]
+trust_level = "trusted"
+
+[projects."/home/ec2-user/task-factory"]
+trust_level = "trusted"
+
+[projects."/home/ec2-user/opus4.6-task"]
+trust_level = "trusted"
+
+[projects."/home/ec2-user/task-factory/china1"]
+trust_level = "trusted"
+
+[projects."/home/ec2-user/arxtest"]
+trust_level = "trusted"
+
+[projects."/home/ec2-user/china1"]
+trust_level = "trusted"
+
+[notice.model_migrations]
+"gpt-5.2-codex" = "gpt-5.4"
+"gpt-5.3-codex" = "gpt-5.4"

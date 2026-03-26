@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "codex",
+  "status": "completed",
+  "passed": true,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": true,
+      "detail": "Tests are behavioral-only"
+    },
+    {
+      "check": "single_solution",
+      "passed": true,
+      "detail": "Single clear solution exists"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": true,
+      "detail": "Tests are assertion-harness only (no hidden implementation layer)"
+    }
+  ],
+  "raw_output": "{\"passed\":true,\"component\":\"none\",\"reason\":\"Tests (per provided snippet) drive behavior through worker event ingestion and /risk/recalc responses plus analytics rollups, without asserting internal class names, table names, or file paths. Codebase shows the relevant gaps (max_daily_loss unused in `risk-exposure-command/app/routes.py`, WagerSettled unhandled in `risk-exposure-command/app/workers.py`, settlement payload lacks stake/bettor in `wager-settlement-command/app/routes.py`, analytics only removes slips on WagerVoided in `trading-analytics-projection/app/workers.py`), so instructions plus code clearly point to needed behavior and allow multiple implementations of storage/aggregation. Harness uses subprocess helpers to exercise existing service codepaths rather than reimplementing business logic.\",\"overspecification\":false,\"single_solution\":true,\"instruction_sufficiency\":true,\"test_harness_purity\":true}",
+  "elapsed_sec": 397.2,
+  "eval_id": "1774380674-1b8a1d-codex-spec",
+  "created_at": "2026-03-24T19:31:14"
+}

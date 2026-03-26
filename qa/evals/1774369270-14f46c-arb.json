@@ -1,0 +1,10 @@
+{
+  "type": "arbitration",
+  "disagreement_detected": false,
+  "disagreement_reason": "Both agents agree the task is fair and derivable, and their difficulty estimates are close (25% vs 21%, only a 4-point gap). No clear critical-issue mismatch is evident.",
+  "severity": "low",
+  "resolution": null,
+  "raw_output": "{\"disagreement_detected\": false, \"reason\": \"Both agents agree the task is fair and derivable, and their difficulty estimates are close (25% vs 21%, only a 4-point gap). No clear critical-issue mismatch is evident.\", \"severity\": \"low\", \"resolution\": null}",
+  "eval_id": "1774369270-14f46c-arb",
+  "created_at": "2026-03-24T16:21:16"
+}

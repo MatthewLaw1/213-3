@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "claude",
+  "status": "completed",
+  "passed": true,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": true,
+      "detail": "Tests are behavioral-only"
+    },
+    {
+      "check": "single_solution",
+      "passed": true,
+      "detail": "Single clear solution exists"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": true,
+      "detail": "Tests are assertion-harness only (no hidden implementation layer)"
+    }
+  ],
+  "raw_output": "{\"passed\":true,\"component\":\"none\",\"reason\":\"Tests focus on externally observable behavior (risk recalc results, settlement-driven loss effects, analytics rollups) and use existing service entry points/worker processing without asserting internal names or file layouts. The codebase clearly shows max_daily_loss is configured but unenforced, WagerSettled is dropped, and analytics keeps settled slips active, so the needed changes are discoverable without hidden info. Multiple internal implementations (any durable per-bettor/day storage keyed from BetSlipSubmitted + settlement handling) can satisfy the checks, and the harness does not reimplement core business logic.\",\"overspecification\":false,\"single_solution\":true,\"instruction_sufficiency\":true,\"test_harness_purity\":true}",
+  "elapsed_sec": 315.7,
+  "eval_id": "1774380990-63cfe8-claude-spec",
+  "created_at": "2026-03-24T19:36:30"
+}

@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "codex",
+  "status": "completed",
+  "passed": true,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": true,
+      "detail": "Tests are behavioral-only"
+    },
+    {
+      "check": "single_solution",
+      "passed": true,
+      "detail": "Single clear solution exists"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": true,
+      "detail": "Tests are assertion-harness only (no hidden implementation layer)"
+    }
+  ],
+  "raw_output": "{\"passed\":true,\"component\":\"none\",\"reason\":\"Tests assert behavioral outcomes (breached flag from /risk/recalc, analytics active_slip_count/rollup) and use worker subprocesses only as an event-delivery harness; they don\u2019t pin variable names, file paths, or specific internal method signatures. The instruction is sufficient and matches what\u2019s discoverable in code: max_daily_loss exists but is unused in recalc, WagerSettled is dropped in risk worker, and WagerSettled payload lacks stake/bettor so slip->bettor/stake mapping must be persisted from BetSlipSubmitted. There are multiple viable implementations (new tables vs. computed aggregates) that satisfy the tests, and the harness does not implement product logic itself.\",\"overspecification\":false,\"single_solution\":true,\"instruction_sufficiency\":true,\"test_harness_purity\":true}",
+  "elapsed_sec": 283.5,
+  "eval_id": "1774381284-cf7b07-codex-spec",
+  "created_at": "2026-03-24T19:41:24"
+}

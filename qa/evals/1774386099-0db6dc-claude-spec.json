@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "claude",
+  "status": "completed",
+  "passed": false,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": true,
+      "detail": "Tests are behavioral-only"
+    },
+    {
+      "check": "single_solution",
+      "passed": false,
+      "detail": "Multiple valid approaches exist but tests require one specific approach"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": false,
+      "detail": "Tests include material implementation/harness logic that should live in solution/runtime"
+    }
+  ],
+  "raw_output": "I\u2019ll inspect the repository and tests directly to verify whether the task is behavior-driven, whether multiple implementations can pass, and whether the harness injects hidden solution logic. I\u2019m starting with the test file and the relevant service code paths end to end.I found the repo layout and will now read the full evaluator test suite plus the relevant risk/analytics/settlement code to check what is truly asserted versus implementation details.I confirmed `tests/test_outputs.py` is not in-repo (likely hidden evaluator artifact), so I\u2019m validating against the provided test snippet and the actual service code paths those tests exercise. Next I\u2019ll inspect worker routing, recalc logic, and analytics projection behavior directly.I\u2019ve confirmed the current risk worker drops unknown event types and recalc does not reference daily loss today. I\u2019ll now inspect analytics and settlement payload construction to verify whether the tests force one implementation path or allow alternatives.{\"passed\":false,\"component\":\"test_guidance\",\"severity\":\"medium\",\"reason\":\"The task instructions are clear and discoverable from the codebase, and most assertions are outcome-focused, but the test design is not fully aligned with the required implementation path. The harness explicitly feeds enriched `WagerSettled` events with `bettor_id`/`stake_amount` and drives internal worker entrypoints, which permits passing solutions that do not implement the instructed durable slip-to-bettor/stake cross-reference in risk storage. That creates multiple materially different passing approaches and makes the harness less pure as a behavioral contract check.\",\"overspecification\":false,\"single_solution\":false,\"instruction_sufficiency\":true,\"test_harness_purity\":false}",
+  "elapsed_sec": 221.6,
+  "eval_id": "1774386099-0db6dc-claude-spec",
+  "created_at": "2026-03-24T21:01:39"
+}

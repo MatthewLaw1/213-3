@@ -1,0 +1,17 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "claude",
+  "status": "failed",
+  "passed": false,
+  "findings": [
+    {
+      "check": "infra_crash",
+      "passed": false,
+      "detail": "codex eval produced no output: WARNING: proceeding, even though we could not update PATH: Read-only file system (os error 30)"
+    }
+  ],
+  "raw_output": "codex eval produced no output: WARNING: proceeding, even though we could not update PATH: Read-only file system (os error 30)",
+  "elapsed_sec": 24.2,
+  "eval_id": "1774385790-8047f8-claude-spec",
+  "created_at": "2026-03-24T20:56:30"
+}

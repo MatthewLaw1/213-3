@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "required_services": 3,
+  "available_services": [
+    "bet-slip-command",
+    "bet-slip-query",
+    "jurisdiction-policy-command",
+    "market-odds-command",
+    "market-odds-projection",
+    "risk-exposure-command",
+    "sportsbook-catalog-command",
+    "sportsbook-catalog-query",
+    "trading-analytics-projection",
+    "wager-settlement-command"
+  ],
+  "referenced_services": [
+    "bet-slip-command",
+    "risk-exposure-command",
+    "trading-analytics-projection",
+    "wager-settlement-command"
+  ],
+  "findings": [
+    {
+      "check": "cross_service_floor",
+      "passed": true,
+      "detail": "Referenced 4 services (minimum 3); references=['bet-slip-command', 'risk-exposure-command', 'trading-analytics-projection', 'wager-settlement-command']"
+    }
+  ],
+  "created_at": "2026-03-24T20:03:32"
+}

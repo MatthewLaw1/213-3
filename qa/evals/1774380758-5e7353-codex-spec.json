@@ -1,0 +1,32 @@
+{
+  "qa_type": "specificity",
+  "agent_type": "codex",
+  "status": "completed",
+  "passed": false,
+  "findings": [
+    {
+      "check": "overspecification",
+      "passed": false,
+      "detail": "Tests overspecify implementation details"
+    },
+    {
+      "check": "single_solution",
+      "passed": true,
+      "detail": "Single clear solution exists"
+    },
+    {
+      "check": "instruction_sufficiency",
+      "passed": true,
+      "detail": "Instruction sufficiently constrains solution"
+    },
+    {
+      "check": "test_harness_purity",
+      "passed": true,
+      "detail": "Tests are assertion-harness only (no hidden implementation layer)"
+    }
+  ],
+  "raw_output": "I\u2019m evaluating the four criteria directly against the repository by reading the test suite and corresponding service code paths, then I\u2019ll return a strict JSON verdict with pass/fail per check.I found the repository layout, but the referenced `tests/test_outputs.py` isn\u2019t at that path. I\u2019m locating the exact evaluation artifact files and then mapping each test to runtime behavior checks.I\u2019m now searching for the exact task artifact versions of `instruction.md` and `test_outputs.py` (they may be staged outside `tests/`), then I\u2019ll verify each criterion against those concrete files.I confirmed the task artifacts aren\u2019t stored as standalone files here, so I\u2019m using the provided instruction/test snippets and validating them against the live service code (risk, settlement, analytics, bet-slip) to check whether the tested behavior is discoverable and fair.I\u2019ve verified the core gaps in code (no daily-loss storage/enforcement, `WagerSettled` dropped, analytics only removes voided slips). Next I\u2019m checking whether the provided tests enforce behavior versus internal implementation and whether they embed hidden product logic.{\"passed\":false,\"component\":\"test_guidance\",\"reason\":\"The task is largely aligned and discoverable from instruction+code (e.g., `max_daily_loss` configured but not enforced in risk recalc, `WagerSettled` not handled in risk worker, settlement payload lacking stake/bettor requiring prior slip linkage, and analytics only retiring `WagerVoided`). However, the test suite is overspecified because it directly imports and executes internal modules/classes/functions (`app.workers.RiskExposureWorker.process_event`, `app.models.init_models/get_session_factory`, `trading-analytics-projection.app.workers.process_message/get_rollup_snapshot`) via hardcoded paths, which implicitly asserts implementation structure and signatures rather than pure black-box contracts. Single-solution fairness is otherwise acceptable (multiple internal implementations can satisfy the behavioral checks), instruction sufficiency is strong, and the harness does not materially reimplement business logic.\",\"overspecification\":true,\"single_solution\":true,\"instruction_sufficiency\":true,\"test_harness_purity\":true}",
+  "elapsed_sec": 255.1,
+  "eval_id": "1774380758-5e7353-codex-spec",
+  "created_at": "2026-03-24T19:32:38"
+}
